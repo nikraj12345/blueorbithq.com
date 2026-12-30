@@ -196,15 +196,17 @@ export default function AiInsightsPage() {
 }
 
 function ReportView({ report }: { report: Report }) {
-  const { advice, metrics } = report;
-  const verdict = VERDICT[advice.verdict];
+  const advice = report.advice ?? ({} as Report['advice']);
+  const delivery = report.metrics?.delivery;
+  const crm = report.metrics?.crm;
+  const verdict = VERDICT[advice.verdict ?? 'KEEP'];
   const stats = [
-    ['Impressions', num(metrics.delivery.impressions)],
-    ['Click rate', metrics.delivery.ctr == null ? '—' : `${metrics.delivery.ctr.toFixed(2)}%`],
-    ['Spend', formatINR(metrics.delivery.spend)],
-    ['Cost per lead', formatINR(metrics.delivery.costPerLead)],
-    ['Leads in CRM', num(metrics.crm.totalLeads)],
-    ['Not contacted', num(metrics.crm.neverContacted)],
+    ['Impressions', num(delivery?.impressions ?? null)],
+    ['Click rate', delivery?.ctr == null ? '—' : `${delivery.ctr.toFixed(2)}%`],
+    ['Spend', formatINR(delivery?.spend)],
+    ['Cost per lead', formatINR(delivery?.costPerLead)],
+    ['Leads in CRM', num(crm?.totalLeads ?? null)],
+    ['Not contacted', num(crm?.neverContacted ?? null)],
   ];
   return (
     <>
@@ -240,7 +242,7 @@ function ReportView({ report }: { report: Report }) {
         <Card>
           <CardHeader title="What to do" description="In this order" />
           <CardContent className="space-y-3 pt-0">
-            {advice.actions.map((a, i) => (
+            {(advice.actions ?? []).map((a, i) => (
               <div key={a.title} className="flex gap-3 rounded-[14px] border border-slate-200 p-4">
                 <span className="bg-gold-500 text-brand-900 flex size-7 shrink-0 items-center justify-center rounded-full font-bold">
                   {i + 1}
@@ -266,8 +268,8 @@ function ReportView({ report }: { report: Report }) {
           <Card>
             <CardHeader title="Problems found" />
             <CardContent className="space-y-3 pt-0">
-              {advice.problems.length === 0 && <p className="text-slate-500">Nothing significant.</p>}
-              {advice.problems.map((p) => (
+              {(advice.problems ?? []).length === 0 && <p className="text-slate-500">Nothing significant.</p>}
+              {(advice.problems ?? []).map((p) => (
                 <div key={p.title} className="flex gap-2">
                   <TriangleAlert className="mt-0.5 size-4 shrink-0 text-[#d97706]" />
                   <div className="min-w-0">
@@ -280,16 +282,16 @@ function ReportView({ report }: { report: Report }) {
               ))}
             </CardContent>
           </Card>
-          <BulletCard title="What is working" icon={CheckCircle2} items={advice.whatsWorking} />
-          <BulletCard title="Watch next" icon={Eye} items={advice.watchNext} />
+          <BulletCard title="What is working" icon={CheckCircle2} items={advice.whatsWorking ?? []} />
+          <BulletCard title="Watch next" icon={Eye} items={advice.watchNext ?? []} />
         </div>
       </div>
 
-      {advice.creativeIdeas.length > 0 && (
+      {(advice.creativeIdeas ?? []).length > 0 && (
         <Card>
           <CardHeader title="Ad copy to test" description="Check every claim before publishing" />
           <CardContent className="grid gap-3 pt-0 md:grid-cols-2 xl:grid-cols-3">
-            {advice.creativeIdeas.map((c) => (
+            {(advice.creativeIdeas ?? []).map((c) => (
               <div key={c.headline} className="rounded-[14px] bg-slate-50 p-4">
                 <p className="flex gap-2 font-semibold">
                   <Lightbulb className="text-gold-600 size-4 shrink-0" /> {c.headline}

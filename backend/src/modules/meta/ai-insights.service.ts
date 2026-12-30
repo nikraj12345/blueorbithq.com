@@ -78,6 +78,55 @@ const FALLBACK_MODELS = ['gemini-3.1-flash-lite', 'gemini-3.5-flash', 'gemini-3.
 const RETRY_WAIT_MS = 5_000;
 const isBusy = (err: unknown) => err instanceof ApiError && [429, 500, 503].includes(err.status);
 
+/** Older demo seed rows stored a flat metrics blob; the UI expects delivery + crm. */
+function normalizeStoredMetrics(raw: unknown): Record<string, unknown> {
+  const m = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
+  if (m.delivery && m.crm) return m;
+  const crm = (m.crm && typeof m.crm === 'object' ? m.crm : {}) as Record<string, unknown>;
+  return {
+    ...m,
+    delivery: {
+      impressions: typeof m.impressions === 'number' ? m.impressions : null,
+      ctr: typeof m.ctr === 'number' ? m.ctr : null,
+      spend: typeof m.spend === 'number' ? m.spend : null,
+      costPerLead:
+        typeof m.cpl === 'number' ? m.cpl : typeof m.costPerLead === 'number' ? m.costPerLead : null,
+    },
+    crm: {
+      totalLeads: typeof m.leads === 'number' ? m.leads : typeof crm.totalLeads === 'number' ? crm.totalLeads : 0,
+      neverContacted: typeof crm.neverContacted === 'number' ? crm.neverContacted : 0,
+      unassigned: typeof crm.unassigned === 'number' ? crm.unassigned : 0,
+    },
+  };
+}
+
+function normalizeStoredAdvice(raw: unknown): AdAdvice {
+  const a = (raw && typeof raw === 'object' ? raw : {}) as Partial<AdAdvice>;
+  return {
+    verdict: a.verdict ?? 'KEEP',
+    score: typeof a.score === 'number' ? a.score : 0,
+    headline: a.headline ?? 'AI insight',
+    summary: a.summary ?? '',
+    whatsWorking: Array.isArray(a.whatsWorking) ? a.whatsWorking : [],
+    problems: Array.isArray(a.problems) ? a.problems : [],
+    actions: Array.isArray(a.actions) ? a.actions : [],
+    creativeIdeas: Array.isArray(a.creativeIdeas) ? a.creativeIdeas : [],
+    watchNext: Array.isArray(a.watchNext) ? a.watchNext : [],
+  };
+}
+
+function serializeReport<T extends { metrics: unknown; advice: unknown; createdAt: Date }>(
+  row: T,
+  intervalMs: number,
+) {
+  return {
+    ...row,
+    metrics: normalizeStoredMetrics(row.metrics),
+    advice: normalizeStoredAdvice(row.advice),
+    nextRunAt: new Date(row.createdAt.getTime() + intervalMs),
+  };
+}
+
 @Injectable()
 export class AiInsightsService implements OnApplicationBootstrap, OnModuleDestroy {
   private readonly logger = new Logger(AiInsightsService.name);
@@ -131,13 +180,7 @@ export class AiInsightsService implements OnApplicationBootstrap, OnModuleDestro
       model: this.config.get('AI_INSIGHTS_MODEL', { infer: true }),
       running: !!this.running,
       lastError: this.lastError,
-      report: report
-        ? {
-            ...report,
-            advice: report.advice as unknown as AdAdvice,
-            nextRunAt: new Date(report.createdAt.getTime() + this.intervalMs),
-          }
-        : null,
+      report: report ? serializeReport(report, this.intervalMs) : null,
     };
   }
 
@@ -180,10 +223,7 @@ export class AiInsightsService implements OnApplicationBootstrap, OnModuleDestro
       intervalHours: this.config.get('AI_INSIGHTS_INTERVAL_HOURS', { infer: true }),
       running: !!this.running,
       lastError: this.lastError,
-      reports: reports.map((r) => ({
-        ...r,
-        nextRunAt: new Date(r.createdAt.getTime() + this.intervalMs),
-      })),
+      reports: reports.map((r) => serializeReport(r, this.intervalMs)),
     };
   }
 

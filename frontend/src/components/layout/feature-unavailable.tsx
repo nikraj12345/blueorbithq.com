@@ -1,5 +1,8 @@
+'use client';
+
 import Link from 'next/link';
 import { ArrowLeft, type LucideIcon } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { buttonVariants } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
@@ -11,6 +14,7 @@ export function FeatureUnavailable({
   description,
   className,
   compact,
+  action,
 }: {
   code?: string;
   icon: LucideIcon;
@@ -19,6 +23,7 @@ export function FeatureUnavailable({
   className?: string;
   /** Shorter layout for panels inside a tab */
   compact?: boolean;
+  action?: ReactNode;
 }) {
   return (
     <div
@@ -50,11 +55,12 @@ export function FeatureUnavailable({
         {description && (
           <p className="mt-2 text-sm leading-relaxed text-[#64748B]">{description}</p>
         )}
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <Link href="/dashboard" className={buttonVariants({ variant: 'secondary', size: 'md' })}>
             <ArrowLeft className="size-4" />
             Back to dashboard
           </Link>
+          {action}
         </div>
       </Card>
     </div>

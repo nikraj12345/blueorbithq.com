@@ -653,7 +653,19 @@ export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string
     data: Array.from({ length: 12 }, (_, idx) => idx + 1).map((n) => ({
       adId: `demo-ad-${n}`,
       adName: `Demo creative #${n} — BlueOrbit HQ ${pick(['Recruitment', 'Staffing', 'HR consulting'], n)}`,
-      metrics: { spend: 12000 + n * 800, leads: 18 + n * 3, cpl: 640 - n * 20, impressions: 45000 + n * 5000 },
+      metrics: {
+        delivery: {
+          spend: 12000 + n * 800,
+          impressions: 45000 + n * 5000,
+          ctr: 1.2 + n * 0.05,
+          costPerLead: 640 - n * 20,
+        },
+        crm: {
+          totalLeads: 18 + n * 3,
+          neverContacted: n % 4,
+          unassigned: n % 3,
+        },
+      },
       advice: {
         verdict: pick(['SCALE', 'KEEP', 'FIX', 'PAUSE'] as const, n),
         score: 55 + n * 8,
@@ -661,7 +673,14 @@ export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string
         summary: 'Sample advice row for UI preview without calling Gemini.',
         whatsWorking: ['Form completion rate is healthy for this corridor'],
         problems: [],
-        actions: [],
+        actions: [
+          {
+            title: 'Follow up uncontacted Meta leads within 2 hours',
+            area: 'FOLLOW_UP',
+            steps: ['Sort enquiries by newest Meta source', 'Assign owners for any unassigned rows'],
+            expectedEffect: 'Lower cost per qualified hire from the same ad spend.',
+          },
+        ],
         creativeIdeas: [],
         watchNext: ['Cost per lead after weekend'],
       },
