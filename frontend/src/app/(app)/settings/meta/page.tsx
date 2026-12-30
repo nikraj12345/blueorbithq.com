@@ -414,10 +414,10 @@ function SimulateDialog({
     city: 'Noida',
     platform: 'fb' as 'fb' | 'ig',
     campaignName: 'Sector 150 Launch',
-    adName: '3 BHK Carousel',
+    adName: 'Staffing — Volume hiring',
     formName: 'Site Visit Form',
     budget: '75L - 1Cr',
-    configuration: '3 BHK',
+    configuration: '25 warehouse openings',
   }));
   const set = (k: keyof typeof v, val: string) => setV((p) => ({ ...p, [k]: val }));
   const mutation = useMutation({

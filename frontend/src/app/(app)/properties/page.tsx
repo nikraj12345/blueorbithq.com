@@ -10,7 +10,8 @@ import { Card } from '@/components/ui/card';
 import { Input, Select } from '@/components/ui/form-controls';
 import { EmptyState, Pagination, SegmentedTabs, Skeleton } from '@/components/ui/misc';
 import { useUser } from '@/lib/auth';
-import { PROPERTY_STATUS, PROPERTY_TYPE } from '@/lib/constants';
+import { LISTING_TYPE, PROPERTY_STATUS, PROPERTY_TYPE } from '@/lib/constants';
+import { CRM_NOUN } from '@/lib/brand';
 import { formatPrice } from '@/lib/format';
 import { can } from '@/lib/permissions';
 import { useCities, useProperties } from '@/lib/queries';
@@ -68,7 +69,7 @@ function PropertiesScreen() {
         />
         {can.createProperties(user.role) && (
           <Link href="/properties/new" className={buttonVariants()}>
-            <Plus /> Add property
+            <Plus /> Add mandate
           </Link>
         )}
       </div>
@@ -79,8 +80,8 @@ function PropertiesScreen() {
           onChange={(v) => setState({ listingType: v === 'ALL' ? null : v })}
           items={[
             { value: 'ALL', label: 'All' },
-            { value: 'SALE', label: 'For sale' },
-            { value: 'RENT', label: 'For rent' },
+            { value: 'SALE', label: LISTING_TYPE.SALE },
+            { value: 'RENT', label: LISTING_TYPE.RENT },
           ]}
         />
         <div className="flex flex-col gap-2 2xl:flex-row">
@@ -89,7 +90,7 @@ function PropertiesScreen() {
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search title, locality, project, owner or code (EP-00012)…"
+              placeholder="Search role, client, city, contact or code (EP-00012)…"
               className="pl-9"
             />
           </div>
@@ -129,10 +130,10 @@ function PropertiesScreen() {
               ))}
             </Select>
             <Select value={state.bhk} onChange={(e) => setState({ bhk: e.target.value })} className="sm:w-28">
-              <option value="">Any BHK</option>
+              <option value="">Any headcount</option>
               {[1, 2, 3, 4, 5].map((n) => (
                 <option key={n} value={n}>
-                  {n} BHK
+                  {n} opening{n > 1 ? 's' : ''}
                 </option>
               ))}
             </Select>
@@ -170,8 +171,8 @@ function PropertiesScreen() {
         <Card>
           <EmptyState
             icon={Building2}
-            title="No properties found"
-            description="Try different filters, or add a new property."
+            title={`No ${CRM_NOUN.mandates.toLowerCase()} found`}
+            description="Try different filters, or add a new mandate."
           />
         </Card>
       ) : view === 'map' ? (
@@ -179,7 +180,7 @@ function PropertiesScreen() {
           <PropertyMap items={data.items} />
           {data.total > data.items.length && (
             <p className="mt-3 text-xs text-slate-500">
-              Showing {data.items.length} of {data.total} units. Use the filters or List view for the rest.
+              Showing {data.items.length} of {data.total} mandates. Use filters or List view for the rest.
             </p>
           )}
         </>
@@ -228,7 +229,7 @@ function PropertyCard({ p }: { p: Property }) {
           <Building2 className="absolute right-4 bottom-3 size-16 text-white/15" />
           <div className="absolute top-3 left-3 flex gap-1.5">
             <span className="text-brand-900 rounded-md bg-white/95 px-2 py-0.5 text-xs font-semibold">
-              {p.listingType === 'RENT' ? 'For rent' : 'For sale'}
+              {p.listingType === 'RENT' ? LISTING_TYPE.RENT : LISTING_TYPE.SALE}
             </span>
             {p.isFeatured && (
               <span className="bg-gold-400 text-brand-950 inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-semibold">

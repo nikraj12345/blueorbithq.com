@@ -145,7 +145,7 @@ export function PropertyForm({ property }: { property?: PropertyDetail }) {
       qc.invalidateQueries({ queryKey: qk.properties });
       qc.invalidateQueries({ queryKey: qk.dashboard });
       qc.setQueryData(qk.property(saved.id), saved);
-      toast.success(isEdit ? 'Property updated' : `Property ${saved.code} added`);
+      toast.success(isEdit ? 'Mandate updated' : `Mandate ${saved.code} added`);
       router.push(`/properties/${saved.id}`);
     },
     onError: (err) => {
@@ -176,7 +176,7 @@ export function PropertyForm({ property }: { property?: PropertyDetail }) {
             <Input
               value={s.title}
               onChange={(e) => set('title', e.target.value)}
-              placeholder="Office space near alt.f Global Business Park, Gurugram"
+              placeholder="[Staffing] Warehouse Associate — 25 openings · Gurugram"
               required
             />
           </Field>
@@ -189,7 +189,7 @@ export function PropertyForm({ property }: { property?: PropertyDetail }) {
               ))}
             </Select>
           </Field>
-          <Field label="Property type" required>
+          <Field label="Mandate category" required>
             <Select value={s.propertyType} onChange={(e) => set('propertyType', e.target.value)}>
               {Object.entries(PROPERTY_TYPE).map(([k, v]) => (
                 <option key={k} value={k}>
@@ -207,7 +207,7 @@ export function PropertyForm({ property }: { property?: PropertyDetail }) {
               ))}
             </Select>
           </Field>
-          <Field label="Project / society">
+          <Field label="Client account">
             <Input value={s.projectName} onChange={(e) => set('projectName', e.target.value)} />
           </Field>
           <Field label="Description" className="sm:col-span-2 lg:col-span-4">
@@ -217,10 +217,10 @@ export function PropertyForm({ property }: { property?: PropertyDetail }) {
       </Card>
 
       <Card>
-        <CardHeader title="Pricing" />
+        <CardHeader title="Commercial terms" />
         <CardContent className="grid gap-4 sm:grid-cols-3">
           <Field
-            label={isRent ? 'Monthly rent (₹)' : 'Price (₹)'}
+            label={isRent ? 'Bill rate / month (₹)' : 'CTC band anchor (₹)'}
             required
             hint={
               s.price
@@ -266,7 +266,7 @@ export function PropertyForm({ property }: { property?: PropertyDetail }) {
         <CardHeader title="Specifications" />
         <CardContent className="grid gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {isResidential && (
-            <Field label="BHK">
+            <Field label="Openings (≤5 for filter)">
               <Input
                 type="number"
                 min={0}
@@ -389,7 +389,7 @@ export function PropertyForm({ property }: { property?: PropertyDetail }) {
               onChange={(e) => set('pincode', e.target.value)}
             />
           </Field>
-          <Field label="RERA number">
+          <Field label="Mandate reference">
             <Input value={s.reraNumber} onChange={(e) => set('reraNumber', e.target.value)} />
           </Field>
           <Field label="Full address" className="sm:col-span-2 lg:col-span-4">
@@ -444,7 +444,7 @@ export function PropertyForm({ property }: { property?: PropertyDetail }) {
                 <Checkbox
                   checked={s.isFeatured}
                   onChange={(e) => set('isFeatured', e.target.checked)}
-                  label="Featured property"
+                  label="Featured mandate"
                 />
               </div>
             )}
@@ -457,7 +457,7 @@ export function PropertyForm({ property }: { property?: PropertyDetail }) {
           Cancel
         </Button>
         <Button type="submit" loading={mutation.isPending}>
-          {isEdit ? 'Save changes' : 'Add property'}
+          {isEdit ? 'Save changes' : 'Add mandate'}
         </Button>
       </div>
     </form>

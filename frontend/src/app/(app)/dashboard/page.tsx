@@ -56,7 +56,7 @@ function DashboardBody({ data }: { data: DashboardSummary }) {
               <Building2 className="size-5" />
             </div>
             <span className="rounded-full bg-[#E8F7EE] px-[9px] py-[3px] text-[11px] font-medium text-[#16A34A]">
-              {properties.booked} booked
+              {properties.booked} in offer stage
             </span>
           </div>
           <div>
@@ -64,7 +64,7 @@ function DashboardBody({ data }: { data: DashboardSummary }) {
               {totalProperties.toLocaleString('en-IN')}
             </div>
             <div className="mt-0.5 text-[13px] font-medium text-[#64748B]">
-              Available properties ({properties.forSale} sale · {properties.forRent} rent)
+              Open mandates ({properties.forSale} permanent · {properties.forRent} contract)
             </div>
           </div>
         </Link>
@@ -107,7 +107,7 @@ function DashboardBody({ data }: { data: DashboardSummary }) {
                 <div className="text-[30px] leading-[1.15] font-bold tracking-[-0.02em] text-[#0F172A]">
                   {leads.wonThisMonth}
                 </div>
-                <div className="mt-0.5 text-[13px] font-medium text-[#64748B]">Deals won · this month</div>
+                <div className="mt-0.5 text-[13px] font-medium text-[#64748B]">Placements won · this month</div>
               </div>
             </Link>
 

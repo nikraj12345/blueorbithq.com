@@ -109,7 +109,7 @@ export default function CustomerDetailPage() {
               <dl className="divide-y divide-slate-100">
                 <InfoRow label="Budget">{formatBudget(c.budgetMin, c.budgetMax)}</InfoRow>
                 <InfoRow label="Localities">{c.preferredLocations.join(', ') || '—'}</InfoRow>
-                <InfoRow label="Property types">
+                <InfoRow label="Mandate categories">
                   {c.preferredPropertyTypes.map((t) => PROPERTY_TYPE[t]).join(', ') || '—'}
                 </InfoRow>
               </dl>

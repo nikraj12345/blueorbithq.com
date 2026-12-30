@@ -271,7 +271,7 @@ function LeadForm({ onOpenChange, lead }: Props) {
           </Select>
         </Field>
         <Field label="Configuration">
-          <Input placeholder="e.g. 3 BHK" {...register('configuration')} />
+          <Input placeholder="e.g. 8 warehouse associates, Gurugram" {...register('configuration')} />
         </Field>
         <Field
           label="Budget from (₹)"

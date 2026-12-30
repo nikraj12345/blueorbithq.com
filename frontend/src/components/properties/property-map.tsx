@@ -133,7 +133,7 @@ export function PropertyMap({ items }: { items: Property[] }) {
               href={`/properties/${selected.id}`}
               className={cn(buttonVariants({ variant: 'gold', size: 'lg' }), 'w-full')}
             >
-              Open property
+              Open mandate
             </Link>
           </div>
         </Card>

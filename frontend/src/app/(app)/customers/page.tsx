@@ -53,7 +53,7 @@ function CustomersScreen() {
         <div className="flex flex-wrap items-start justify-between gap-3 px-6 pt-5 pb-3">
           <div>
             <h3 className="text-base font-semibold">Customer directory & communications</h3>
-            <p className="text-xs text-slate-500">Profiles, buyer/seller type and WhatsApp messaging</p>
+            <p className="text-xs text-slate-500">Client profiles, account type and WhatsApp messaging</p>
           </div>
           <SegmentedTabs
             value={state.type || 'ALL'}

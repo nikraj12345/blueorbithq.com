@@ -22,7 +22,7 @@ export function DemoBanner() {
 
   return (
     <div className="border-b border-amber-200 bg-amber-50 px-4 py-2 text-center text-xs text-amber-950">
-      <strong>Demo mode</strong> — sample leads, properties and chats. Team passwords are in the README (
+      <strong>Demo mode</strong> — sample enquiries, mandates, clients & chats for BlueOrbit HQ. Passwords in README (
       <code className="rounded bg-amber-100 px-1">Password@123</code>).
     </div>
   );

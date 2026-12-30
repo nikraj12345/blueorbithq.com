@@ -1,12 +1,9 @@
 # BlueOrbit HQ CRM
 
-Pipeline CRM for **[BlueOrbit HQ](https://blueorbithq.com)** — *People. Performance. Growth.*  
-Leads come from **Meta Lead Ads**
-(Facebook and Instagram Instant Forms), plus manual entries for walk-ins, calls and referrals.
+Workforce pipeline CRM for **[BlueOrbit HQ](https://blueorbithq.com)** — *People. Performance. Growth.*  
+Tracks **consulting, HR, recruitment & staffing** enquiries from **Meta Lead Ads**, the website, referrals, and direct calls.
 
-This repository contains **Phase 1**: dashboard, leads (with the Meta integration),
-properties and customers, plus the team hierarchy, authentication and audit log that every
-later phase builds on. The PRD and architecture documents are in `../blueorbit-crm-docs/`.
+**Phase 1:** dashboard, enquiries, **open mandates** (roles / staffing programs), **clients**, Meta integration, team hierarchy, auth, and audit log. The PRD and architecture documents are in `../blueorbit-crm-docs/`.
 
 ```
 blueorbit-crm/

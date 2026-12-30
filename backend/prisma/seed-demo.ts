@@ -134,6 +134,55 @@ const DEMO_PROPERTY_COUNT = 120;
 const DEMO_CUSTOMER_COUNT = 90;
 const DEMO_ALREADY_SEEDED_MIN_LEADS = 350;
 
+const SERVICE_LINES = [
+  'Business Consulting',
+  'HR Consulting',
+  'Recruitment',
+  'Staffing Solutions',
+] as const;
+
+const CLIENT_ACCOUNTS = [
+  'Fintech GCC — Gurugram',
+  'Logistics & fulfillment — NCR',
+  'Consumer retail — pan-India',
+  'IT services — Hyderabad',
+  'Manufacturing — Manesar',
+  'Healthcare chain — Delhi NCR',
+  'E-commerce last-mile',
+  'BFSI shared services',
+] as const;
+
+const OPEN_ROLES = [
+  'HR Business Partner',
+  'Talent Acquisition Lead',
+  'Recruitment Coordinator',
+  'Warehouse Associate',
+  'Field Sales Executive',
+  'SAP FICO Consultant',
+  'Customer Support Lead',
+  'Plant HR Manager',
+  'Payroll Specialist',
+  'L&D Consultant',
+  'Staffing Program Manager',
+  'Executive Assistant — leadership',
+] as const;
+
+const MANDATE_FEATURE_SETS = [
+  ['Pan-India sourcing', 'Interview panel support', 'Fast joiners (7-day SLA)'],
+  ['PF & ESIC compliant', 'Volume hiring desk', 'Background verification'],
+  ['Leadership search', 'Offer negotiation support', 'Gurugram on-site support'],
+  ['Contract roll-outs', 'Night shift staffing', 'Bilingual candidates'],
+] as const;
+
+const LOST_REASONS_SEED = [
+  'Budget / CTC mismatch',
+  'Hired elsewhere',
+  'Hiring freeze',
+  'Not responding',
+  'Location / shift not suitable',
+  'Chose competitor agency',
+] as const;
+
 function directKey(a: string, b: string) {
   return [a, b].sort().join(':');
 }
@@ -343,18 +392,27 @@ export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string
   for (let i = 0; i < DEMO_PROPERTY_COUNT; i++) {
     const city = pick(CITIES, i);
     const locality = pick(LOCALITIES, i + 3);
-    const listingType = i % 5 === 0 ? ListingType.RENT : ListingType.SALE;
-    const propertyType = pick(PROPERTY_TYPES, i);
-    const bhk =
+    const serviceLine = pick(SERVICE_LINES, i);
+    const listingType =
+      serviceLine === 'Staffing Solutions' || serviceLine === 'Business Consulting'
+        ? ListingType.RENT
+        : ListingType.SALE;
+    const propertyType =
+      serviceLine === 'Staffing Solutions'
+        ? pick([PropertyType.WAREHOUSE, PropertyType.COMMERCIAL_SHOP, PropertyType.PLOT], i)
+        : serviceLine === 'Recruitment'
+          ? pick([PropertyType.APARTMENT, PropertyType.OFFICE, PropertyType.VILLA], i)
+          : pick(PROPERTY_TYPES, i);
+    const openings =
       propertyType === PropertyType.PLOT || propertyType === PropertyType.WAREHOUSE
-        ? null
-        : (rand(i, 3) + 1) * 1 + (rand(i + 1, 2) === 0 ? 1 : 0);
+        ? 12 + rand(i, 48)
+        : 1 + rand(i, 8);
+    const bhk = openings <= 5 ? openings : null;
+    const role = pick(OPEN_ROLES, i);
     const basePrice =
       listingType === ListingType.RENT
-        ? 15_000 + rand(i, 25) * 1000
-        : propertyType === PropertyType.PLOT
-          ? 35_00_000 + rand(i, 80) * 50_000
-          : 55_00_000 + rand(i, 120) * 1_00_000;
+        ? 22_000 + rand(i, 40) * 500
+        : 8_00_000 + rand(i, 45) * 1_00_000;
     const statuses = [
       PropertyStatus.AVAILABLE,
       PropertyStatus.AVAILABLE,
@@ -364,43 +422,32 @@ export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string
       PropertyStatus.RENTED,
     ];
     propertyRows.push({
-      title: `[Demo] ${bhk ? `${bhk} BHK` : propertyType.replace(/_/g, ' ')} — ${locality}`,
-      description: `Demo inventory for BlueOrbit HQ CRM preview. ${locality}, ${city}. Corporate / residential corridor.`,
+      title: `[${serviceLine}] ${role} — ${openings} opening${openings === 1 ? '' : 's'} · ${city}`,
+      description: `BlueOrbit HQ open mandate (demo). ${serviceLine}: understand requirement → plan sourcing → execute with active updates. Site: ${locality}, ${city}.`,
       listingType,
       propertyType,
       status: pick(statuses, i),
       price: basePrice,
-      securityDeposit: listingType === ListingType.RENT ? basePrice * 2 : null,
-      maintenance: listingType === ListingType.RENT ? 3000 + rand(i, 5) * 500 : rand(i, 3) * 2000,
+      securityDeposit: listingType === ListingType.RENT ? basePrice * 3 : null,
+      maintenance: listingType === ListingType.RENT ? 0 : null,
       bhk,
-      carpetAreaSqft: bhk ? 850 + rand(i, 12) * 50 : null,
-      builtUpAreaSqft: bhk ? 1050 + rand(i, 12) * 60 : null,
-      floor: bhk ? rand(i, 12) + 1 : null,
-      totalFloors: 14,
-      facing: pick(['East', 'North', 'North-East', 'West'], i),
+      carpetAreaSqft: null,
+      builtUpAreaSqft: null,
+      floor: null,
+      totalFloors: null,
+      facing: null,
       furnishing: pick([Furnishing.UNFURNISHED, Furnishing.SEMI_FURNISHED, Furnishing.FULLY_FURNISHED], i),
-      parking: rand(i, 3),
-      projectName: pick(
-        ['BlueOrbit alt.f Campus', 'Gurugram GCC Hub', 'Noida Express Enclave', 'Pan-India Staffing Park', 'Client Success Tower'],
-        i,
-      ),
-      address: `Plot ${100 + i}, ${locality}`,
+      parking: null,
+      projectName: pick(CLIENT_ACCOUNTS, i),
+      address: `Client site / ${locality}`,
       locality,
       city,
-      pincode: `20${1100 + rand(i, 89)}`,
-      reraNumber: `UPRERAPRJ${100000 + i}`,
-      features: pick(
-        [
-          ['Clubhouse', 'Pool', '24x7 Security'],
-          ['Metro connectivity', 'Park facing'],
-          ['Vastu compliant', 'Corner unit'],
-          ['Power backup', 'Kids play area', 'Gym'],
-        ],
-        i,
-      ),
+      pincode: i % 3 === 0 ? '122002' : `20${1100 + rand(i, 89)}`,
+      reraNumber: `BOH-MND-${100000 + i}`,
+      features: pick(MANDATE_FEATURE_SETS, i),
       ownerName: `${pick(INDIAN_FIRST, i)} ${pick(INDIAN_LAST, i + 2)}`,
       ownerPhone: DEMO_PROPERTY_OWNER_PHONE(i + 1),
-      ownerEmail: `owner${i + 1}@demo-landowner.test`,
+      ownerEmail: `client.hiring${i + 1}@demo-client.test`,
       assignedToId: pick(allSales, i).id,
       createdById: admin.id,
       isPublished: i % 3 !== 0,
@@ -476,7 +523,16 @@ export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string
       email: i % 3 === 0 ? `lead${i + 1}@inbox.test` : null,
       city: pick(CITIES, i),
       location: pick(LOCALITIES, i),
-      requirement: pick([Requirement.BUY, Requirement.RENT, Requirement.SELL], i),
+      requirement: pick(
+        [
+          Requirement.BUY,
+          Requirement.BUY,
+          Requirement.RENT,
+          Requirement.RENT,
+          Requirement.SELL,
+        ],
+        i,
+      ),
       propertyType: pick(PROPERTY_TYPES, i),
       configuration: pick(
         ['Hiring: 10 sales reps', 'HRBP — hybrid', 'Contract: 25 FTE', 'Leadership search', 'Warehouse staffing 40', 'Office lease 5k sqft'],
@@ -487,7 +543,7 @@ export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string
       source: isMeta ? pick([LeadSource.META_FACEBOOK, LeadSource.META_INSTAGRAM, LeadSource.META_WHATSAPP], i) : source,
       status,
       temperature: status === LeadStatus.LOST ? LeadTemperature.COLD : pick(TEMPERATURES, i),
-      lostReason: status === LeadStatus.LOST ? pick(['Budget mismatch', 'Chose competitor', 'Not responding'], i) : null,
+      lostReason: status === LeadStatus.LOST ? pick(LOST_REASONS_SEED, i) : null,
       ownerId: owner.id,
       createdById: pick([admin.id, ...teamLeadUsers.map((t) => t.id)], i),
       customerId: i < customers.length && status === LeadStatus.WON ? customers[i]!.id : i % 9 === 0 ? pick(customers, i).id : null,

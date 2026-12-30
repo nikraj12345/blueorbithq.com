@@ -19,7 +19,7 @@ const TYPES = [
     value: 'CALL',
     label: 'Call',
     icon: Phone,
-    placeholder: 'What did you discuss? e.g. Wants 3 BHK near metro, budget ₹90L',
+    placeholder: 'What did you discuss? e.g. Needs 12 pickers, night shift, join in 2 weeks',
   },
   {
     value: 'WHATSAPP',

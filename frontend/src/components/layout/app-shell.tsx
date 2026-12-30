@@ -36,6 +36,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useAuth, useUser } from '@/lib/auth';
+import { CRM_NOUN } from '@/lib/brand';
 import { ROLE_LABEL } from '@/lib/constants';
 import { initials } from '@/lib/format';
 import { can } from '@/lib/permissions';
@@ -59,13 +60,13 @@ const NAV: { section?: string; items: NavItem[] }[] = [
     section: 'MENU',
     items: [
       { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, show: () => true },
-      { href: '/leads', label: 'Leads', icon: ClipboardList, show: can.viewLeads, badge: 'open' },
+      { href: '/leads', label: 'Enquiries', icon: ClipboardList, show: can.viewLeads, badge: 'open' },
       { href: '/meta-ads', label: 'Meta Ads', icon: Megaphone, show: can.viewMetaAds },
       { href: '/ad-reports', label: 'Ad Reports', icon: BarChart3, show: can.viewMetaAds },
       { href: '/ai-insights', label: 'AI Insights', icon: Sparkles, show: can.viewMetaAds },
       { href: '/chat', label: 'Chat', icon: MessageCircle, show: () => true, badge: 'chat' },
-      { href: '/properties', label: 'Properties', icon: Building2, show: () => true },
-      { href: '/customers', label: 'Customers & Comms', icon: Contact, show: () => true },
+      { href: '/properties', label: CRM_NOUN.mandates, icon: Building2, show: () => true },
+      { href: '/customers', label: 'Clients', icon: Contact, show: () => true },
     ],
   },
   {
@@ -98,13 +99,13 @@ function useTopbarMeta(openCount?: number) {
   if (pathname === '/dashboard') {
     return {
       title: `${greeting()}, ${firstName}`,
-      sub: `${today} · Here’s what’s happening across ERPL today`,
+      sub: `${today} · Consulting, recruitment & staffing pipeline`,
     };
   }
   if (pathname === '/leads') {
     return {
-      title: 'Leads',
-      sub: `${openCount ?? 0} active leads · Meta & direct enquiries`,
+      title: 'Enquiries',
+      sub: `${openCount ?? 0} active · Meta, website & direct`,
     };
   }
   if (pathname.startsWith('/leads/')) {
@@ -115,20 +116,20 @@ function useTopbarMeta(openCount?: number) {
   }
   if (pathname === '/properties') {
     return {
-      title: 'Properties',
-      sub: 'Shared inventory across ERPL · every executive can pitch available units',
+      title: CRM_NOUN.mandates,
+      sub: 'Shared open roles & staffing programs · pan-India delivery',
     };
   }
   if (pathname.startsWith('/properties/')) {
     return {
-      title: 'Property detail',
-      sub: 'Specifications, pricing history & interested leads',
+      title: 'Mandate detail',
+      sub: 'Role profile, commercial terms & linked enquiries',
     };
   }
   if (pathname === '/customers' || pathname.startsWith('/customers/')) {
     return {
-      title: 'Customers & comms',
-      sub: 'Buyers, sellers, tenants & linked enquiries',
+      title: 'Clients',
+      sub: 'Hiring accounts, contract clients & linked enquiries',
     };
   }
   if (pathname === '/chat') {
@@ -301,7 +302,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   className="inline-flex h-[42px] items-center justify-center gap-2 rounded-xl bg-[#E0B04A] px-3 text-[13px] font-semibold text-[#0A1128] transition-colors hover:bg-[#C89732] active:scale-[0.99] sm:pr-[18px] sm:pl-[14px]"
                 >
                   <Plus className="size-4 stroke-[2.4]" />
-                  <span className="hidden sm:inline">New Lead</span>
+                  <span className="hidden sm:inline">New enquiry</span>
                 </button>
               )}
             </div>
@@ -335,7 +336,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           { href: '/leads', label: 'Leads', icon: ClipboardList },
           { href: '/chat', label: 'Chat', icon: MessageCircle },
           { href: '/properties', label: 'Properties', icon: Building2 },
-          { href: '/customers', label: 'Customers', icon: Contact },
+          { href: '/customers', label: 'Clients', icon: Contact },
         ].map((item) => {
           const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
           return (
@@ -422,7 +423,7 @@ function Sidebar({ openCount, onNavigate }: { openCount?: number; onNavigate?: (
 
       <div className="shrink-0 border-t border-white/10 bg-[#0A1128] px-[14px] pt-3 pb-4">
         <div className="mb-3 rounded-[14px] border border-[#E0B04A]/20 bg-gradient-to-br from-[#162552] to-[#0D1736] p-[14px] shadow-[inset_0_1px_0_rgba(224,176,74,0.12)]">
-          <div className="mb-1 text-[12.5px] font-semibold text-[#F0C96E]">ERPL Inventory</div>
+          <div className="mb-1 text-[12.5px] font-semibold text-[#F0C96E]">Open mandates</div>
           <div className="mb-2.5 text-[11.5px] leading-[1.45] text-[#B8C4E0]">
             Browse all available plots, villas & commercial units across projects.
           </div>

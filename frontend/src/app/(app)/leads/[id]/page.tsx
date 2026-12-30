@@ -266,7 +266,7 @@ function LeadView({ lead }: { lead: LeadDetail }) {
             {lead.interestedProperty && (
               <div>
                 <span className="block text-[10.5px] font-semibold tracking-wider text-[#94A3B8] uppercase">
-                  INTERESTED PROPERTY
+                  LINKED MANDATE
                 </span>
                 <Link
                   href={`/properties/${lead.interestedProperty.id}`}
