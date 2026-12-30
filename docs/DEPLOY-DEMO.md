@@ -20,8 +20,10 @@ cd backend && npm run db:deploy && npm run db:seed:demo && npm run dev
 ## 1. Neon — Postgres (free)
 
 1. [console.neon.tech](https://console.neon.tech) → New project → name e.g. `blueorbit-crm-demo`.
-2. Copy the **direct** connection string for Render (`?sslmode=require`).  
-   (Pooled URLs can fail Prisma migrations; pooled is fine for the app later if you split envs.)
+2. In Neon → **Connection details**, copy:
+   - **Pooled** → Render `DATABASE_URL` (app runtime)
+   - **Direct** (no `-pooler` in host) → Render `DIRECT_DATABASE_URL` (migrations & seed)  
+   Both need `?sslmode=require`.
 3. Keep it for step 2.
 
 ## 2. Render — API (free)

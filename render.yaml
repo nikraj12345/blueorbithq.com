@@ -11,7 +11,8 @@ services:
     rootDir: backend
     # NODE_ENV=production skips devDependencies; Nest/Prisma need them to build and seed.
     buildCommand: npm ci --include=dev && npx prisma generate && npm run build
-    startCommand: npx prisma migrate deploy && SEED_DEMO_DATA=true npx prisma db seed && node dist/main.js
+    preDeployCommand: npx prisma migrate deploy && SEED_DEMO_DATA=true npx prisma db seed
+    startCommand: node dist/main.js
     healthCheckPath: /api/v1/health
     envVars:
       - key: NODE_ENV
@@ -19,6 +20,8 @@ services:
       - key: PORT
         value: "4000"
       - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_DATABASE_URL
         sync: false
       - key: JWT_ACCESS_SECRET
         generateValue: true
