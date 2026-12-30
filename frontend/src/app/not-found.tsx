@@ -1,3 +1,5 @@
+'use client';
+
 import { FileQuestion } from 'lucide-react';
 import { FeatureUnavailable } from '@/components/layout/feature-unavailable';
 import { Logo } from '@/components/layout/logo';
