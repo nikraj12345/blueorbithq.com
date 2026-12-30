@@ -11,12 +11,15 @@ services:
     rootDir: backend
     # NODE_ENV=production skips devDependencies; Nest/Prisma need them to build and seed.
     buildCommand: npm ci --include=dev && npx prisma generate && npm run build
+    # Do NOT run migrate in startCommand — use Pre-Deploy only (avoids P1002 lock races on restart).
     preDeployCommand: npx prisma migrate deploy && SEED_DEMO_DATA=true npx prisma db seed
     startCommand: node dist/main.js
     healthCheckPath: /api/v1/health
     envVars:
       - key: NODE_ENV
         value: production
+      - key: PRISMA_MIGRATE_ADVISORY_LOCK_TIMEOUT
+        value: "120000"
       - key: PORT
         value: "4000"
       - key: DATABASE_URL

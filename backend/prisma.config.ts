@@ -8,5 +8,7 @@ export default defineConfig({
   migrations: {
     path: 'prisma/migrations',
     seed: 'tsx prisma/seed.ts',
+    // Neon / concurrent Render restarts can be slow to acquire the migration lock.
+    advisoryLockTimeout: 120_000,
   },
 });
