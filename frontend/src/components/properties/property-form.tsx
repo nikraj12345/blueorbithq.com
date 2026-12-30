@@ -176,7 +176,7 @@ export function PropertyForm({ property }: { property?: PropertyDetail }) {
             <Input
               value={s.title}
               onChange={(e) => set('title', e.target.value)}
-              placeholder="3 BHK apartment in Blue Orbit Heights"
+              placeholder="Office space near alt.f Global Business Park, Gurugram"
               required
             />
           </Field>

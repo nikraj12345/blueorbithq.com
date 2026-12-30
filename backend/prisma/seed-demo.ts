@@ -73,19 +73,21 @@ const INDIAN_LAST = [
 ] as const;
 
 const LOCALITIES = [
-  'Sector 150',
-  'Sector 143',
+  'Sector 26 Gurugram',
+  'Golf Course Extension',
+  'Cyber City',
+  'Udyog Vihar',
+  'Sector 150 Noida',
+  'Noida Expressway',
   'YEIDA Phase 2',
-  'Techzone IV',
   'Greater Noida West',
-  'Chi V',
-  'Noida Extension',
-  'Sector 62',
-  'Golf Course Road',
+  'Sector 62 Noida',
   'Sohna Road',
+  'Manesar',
+  'Dwarka Expressway',
 ] as const;
 
-const CITIES = ['Greater Noida', 'Noida', 'Yamuna Expressway', 'Gurugram', 'Delhi'] as const;
+const CITIES = ['Gurugram', 'Delhi NCR', 'Noida', 'Greater Noida', 'Faridabad', 'Hyderabad', 'Bengaluru', 'Pune'] as const;
 
 const LEAD_STATUSES = Object.values(LeadStatus);
 const LEAD_SOURCES = Object.values(LeadSource);
@@ -93,32 +95,44 @@ const PROPERTY_TYPES = Object.values(PropertyType);
 const TEMPERATURES = Object.values(LeadTemperature);
 
 const META_CAMPAIGNS = [
-  { id: '120501', name: 'YEIDA Plots — Lead Gen' },
-  { id: '120502', name: '3 BHK Noida Ext — Instant Form' },
-  { id: '120503', name: 'Investor Villas — Retargeting' },
+  { id: '120501', name: 'BlueOrbit HQ — Recruitment Lead Gen' },
+  { id: '120502', name: 'Staffing Solutions — Instant Form' },
+  { id: '120503', name: 'HR Consulting — Retargeting' },
+  { id: '120504', name: 'Business Consulting — GCC hiring' },
+  { id: '120505', name: 'Pan-India volume staffing' },
+  { id: '120506', name: 'Leadership roles — LinkedIn + Meta' },
 ] as const;
 
 const NOTE_SAMPLES = [
-  'Shared payment plan brochure on WhatsApp.',
-  'Requested site visit this Saturday 11 AM.',
-  'Budget flexible if corner plot available.',
-  'Comparing with ATS & Godrej projects nearby.',
-  'Wants loan assistance — referred to HDFC RM.',
-  'Follow up after home loan pre-approval.',
-  'Not reachable twice; try evening slot.',
-  'Interested in 200 sq yd; asked for inventory list.',
+  'Client needs 15 field executives in 3 weeks — shared JD on WhatsApp.',
+  'Requirement mapped: mid-level HRBP, Gurugram, hybrid.',
+  'Shared BlueOrbit HQ capability deck from blueorbithq.com.',
+  'Screening 8 profiles for logistics client; interviews Thu.',
+  'Contract staffing MOU under legal review.',
+  'Follow up after CFO intro call — budget approved.',
+  'Candidate dropped; restarting search for SAP FICO.',
+  'Volume hiring: 40 associates, Noida — sourcing active.',
+  'Staffing ramp for Q1 — need weekly pipeline report.',
+  'Referred to consulting for workforce planning workshop.',
 ] as const;
 
 const CHAT_SNIPPETS = [
-  'Any update on the Sector 150 lead?',
-  'Site visit confirmed for tomorrow.',
-  'Please assign the new Meta lead to Aman.',
-  'Inventory for EP-00012 is still available.',
-  'Client wants to negotiate 2L on the quote.',
-  'Great work closing the Yamuna plot deal!',
-  'Who is handling the walk-in from yesterday?',
-  'Uploading the brochure in the group drive.',
+  'Any update on the Gurugram staffing mandate?',
+  'Interview panel confirmed for tomorrow 11 AM.',
+  'Please assign the new Meta lead to the Noida desk.',
+  'Client OKR: close 12 offers this month.',
+  'Shared offer letter template in the group.',
+  'Great work closing the Hyderabad tech hiring batch!',
+  'Who owns the walk-in from alt.f client visit?',
+  'Uploading compliance checklist for contractual staff.',
+  'Recruitment ops: SLA breach on two roles — need help.',
+  'HR consulting deck sent — awaiting sign-off.',
 ] as const;
+
+const DEMO_LEAD_COUNT = 400;
+const DEMO_PROPERTY_COUNT = 120;
+const DEMO_CUSTOMER_COUNT = 90;
+const DEMO_ALREADY_SEEDED_MIN_LEADS = 350;
 
 function directKey(a: string, b: string) {
   return [a, b].sort().join(':');
@@ -131,16 +145,18 @@ function demoTeamSpec() {
     { email: 'priya.tl@blueorbithq.com', name: 'Priya Verma' },
     { email: 'vikram.tl@blueorbithq.com', name: 'Vikram Singh' },
     { email: 'anita.tl@blueorbithq.com', name: 'Anita Kapoor' },
+    { email: 'kavita.tl@blueorbithq.com', name: 'Kavita Nanda' },
+    { email: 'rohan.tl@blueorbithq.com', name: 'Rohan Mehra' },
   ];
   const sales: { email: string; name: string; tlIndex: number }[] = [
     { email: 'aman@blueorbithq.com', name: 'Aman Gupta', tlIndex: 0 },
     { email: 'neha@blueorbithq.com', name: 'Neha Rao', tlIndex: 0 },
-    { email: 'karan@blueorbithq.com', name: 'Karan Mehta', tlIndex: 1 },
-    { email: 'sneha@blueorbithq.com', name: 'Sneha Iyer', tlIndex: 1 },
     { email: 'rohit@blueorbithq.com', name: 'Rohit Das', tlIndex: 0 },
     { email: 'kiran@blueorbithq.com', name: 'Kiran Nair', tlIndex: 0 },
     { email: 'dev@blueorbithq.com', name: 'Dev Khanna', tlIndex: 0 },
     { email: 'nisha@blueorbithq.com', name: 'Nisha Bansal', tlIndex: 0 },
+    { email: 'karan@blueorbithq.com', name: 'Karan Mehta', tlIndex: 1 },
+    { email: 'sneha@blueorbithq.com', name: 'Sneha Iyer', tlIndex: 1 },
     { email: 'tarun@blueorbithq.com', name: 'Tarun Arora', tlIndex: 1 },
     { email: 'pallavi@blueorbithq.com', name: 'Pallavi Shah', tlIndex: 1 },
     { email: 'ashish@blueorbithq.com', name: 'Ashish Tiwari', tlIndex: 1 },
@@ -152,6 +168,23 @@ function demoTeamSpec() {
     { email: 'vivek@blueorbithq.com', name: 'Vivek Anand', tlIndex: 2 },
     { email: 'deepak@blueorbithq.com', name: 'Deepak Rawat', tlIndex: 2 },
     { email: 'anjali@blueorbithq.com', name: 'Anjali Sinha', tlIndex: 2 },
+    { email: 'gaurav@blueorbithq.com', name: 'Gaurav Sethi', tlIndex: 2 },
+    { email: 'pooja.r@blueorbithq.com', name: 'Pooja Rastogi', tlIndex: 2 },
+    { email: 'nitin@blueorbithq.com', name: 'Nitin Bhatt', tlIndex: 3 },
+    { email: 'shreya@blueorbithq.com', name: 'Shreya Menon', tlIndex: 3 },
+    { email: 'varun@blueorbithq.com', name: 'Varun Kohli', tlIndex: 3 },
+    { email: 'megha@blueorbithq.com', name: 'Megha Dutta', tlIndex: 3 },
+    { email: 'yash@blueorbithq.com', name: 'Yash Malhotra', tlIndex: 3 },
+    { email: 'tina@blueorbithq.com', name: 'Tina Fernandes', tlIndex: 3 },
+    { email: 'arun@blueorbithq.com', name: 'Arun Pillai', tlIndex: 4 },
+    { email: 'lakshmi.r@blueorbithq.com', name: 'Lakshmi Ravi', tlIndex: 4 },
+    { email: 'farhan@blueorbithq.com', name: 'Farhan Ali', tlIndex: 4 },
+    { email: 'divya.s@blueorbithq.com', name: 'Divya Sood', tlIndex: 4 },
+    { email: 'manish@blueorbithq.com', name: 'Manish Chawla', tlIndex: 4 },
+    { email: 'ekta@blueorbithq.com', name: 'Ekta Bose', tlIndex: 4 },
+    { email: 'siddharth@blueorbithq.com', name: 'Siddharth Roy', tlIndex: 4 },
+    { email: 'consulting@blueorbithq.com', name: 'Isha Desai', tlIndex: 0 },
+    { email: 'recruitment.ops@blueorbithq.com', name: 'Sanjay Kulkarni', tlIndex: 1 },
   ];
   return { admin, accounts, teamLeads, sales };
 }
@@ -214,7 +247,7 @@ async function wipeDemoData(prisma: PrismaClient, superAdminEmail: string) {
 
 async function demoAlreadySeeded(prisma: PrismaClient) {
   const count = await prisma.lead.count({ where: { phone: { startsWith: '+9199000' } } });
-  return count >= 100;
+  return count >= DEMO_ALREADY_SEEDED_MIN_LEADS;
 }
 
 export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string) {
@@ -222,7 +255,9 @@ export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string
     console.log('↺ SEED_DEMO_RESET: clearing previous demo data…');
     await wipeDemoData(prisma, superAdminEmail);
   } else if (await demoAlreadySeeded(prisma)) {
-    console.log('↷ Demo data already present (100+ demo leads). Set SEED_DEMO_RESET=true to re-seed.');
+    console.log(
+      `↷ Demo data already present (${DEMO_ALREADY_SEEDED_MIN_LEADS}+ demo leads). Set SEED_DEMO_RESET=true to re-seed.`,
+    );
     return;
   }
 
@@ -305,8 +340,7 @@ export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string
 
   const allSales = salesUsers;
   const propertyRows: Prisma.PropertyCreateManyInput[] = [];
-  const PROPERTY_COUNT = 42;
-  for (let i = 0; i < PROPERTY_COUNT; i++) {
+  for (let i = 0; i < DEMO_PROPERTY_COUNT; i++) {
     const city = pick(CITIES, i);
     const locality = pick(LOCALITIES, i + 3);
     const listingType = i % 5 === 0 ? ListingType.RENT : ListingType.SALE;
@@ -331,7 +365,7 @@ export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string
     ];
     propertyRows.push({
       title: `[Demo] ${bhk ? `${bhk} BHK` : propertyType.replace(/_/g, ' ')} — ${locality}`,
-      description: `Demo listing for CRM preview. ${locality}, ${city}. RERA compliant project corridor.`,
+      description: `Demo inventory for BlueOrbit HQ CRM preview. ${locality}, ${city}. Corporate / residential corridor.`,
       listingType,
       propertyType,
       status: pick(statuses, i),
@@ -346,7 +380,10 @@ export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string
       facing: pick(['East', 'North', 'North-East', 'West'], i),
       furnishing: pick([Furnishing.UNFURNISHED, Furnishing.SEMI_FURNISHED, Furnishing.FULLY_FURNISHED], i),
       parking: rand(i, 3),
-      projectName: pick(['Blue Orbit Greens', 'YEIDA Heights', 'Noida Skyline', 'Expressway Enclave'], i),
+      projectName: pick(
+        ['BlueOrbit alt.f Campus', 'Gurugram GCC Hub', 'Noida Express Enclave', 'Pan-India Staffing Park', 'Client Success Tower'],
+        i,
+      ),
       address: `Plot ${100 + i}, ${locality}`,
       locality,
       city,
@@ -379,7 +416,7 @@ export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string
   });
 
   const priceHistory: Prisma.PropertyPriceHistoryCreateManyInput[] = [];
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < 36; i++) {
     const p = properties[i]!;
     priceHistory.push({
       propertyId: p.id,
@@ -392,7 +429,7 @@ export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string
   await prisma.propertyPriceHistory.createMany({ data: priceHistory });
 
   const customerRows: Prisma.CustomerCreateManyInput[] = [];
-  for (let i = 0; i < 28; i++) {
+  for (let i = 0; i < DEMO_CUSTOMER_COUNT; i++) {
     customerRows.push({
       name: `${pick(INDIAN_FIRST, i + 5)} ${pick(INDIAN_LAST, i)}`,
       phone: DEMO_CUSTOMER_PHONE(i + 1),
@@ -411,7 +448,7 @@ export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string
       budgetMax: 90_00_000 + rand(i + 2, 50) * 1_00_000,
       preferredLocations: [pick(LOCALITIES, i), pick(LOCALITIES, i + 1)],
       preferredPropertyTypes: [pick(PROPERTY_TYPES, i), pick(PROPERTY_TYPES, i + 2)],
-      notes: i % 4 === 0 ? 'Demo customer — prefers ready-to-move inventory.' : null,
+      notes: i % 4 === 0 ? 'Demo client — repeat staffing mandate from Gurugram HQ.' : null,
       ownerId: pick(allSales, i).id,
       createdById: pick(teamLeadUsers, i).id,
     });
@@ -424,8 +461,7 @@ export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string
   });
 
   const leadCreates: Prisma.LeadCreateManyInput[] = [];
-  const LEAD_COUNT = 100;
-  for (let i = 0; i < LEAD_COUNT; i++) {
+  for (let i = 0; i < DEMO_LEAD_COUNT; i++) {
     const status = pick(LEAD_STATUSES, i);
     const source = pick(LEAD_SOURCES, i + 1);
     const isMeta = source.startsWith('META_') || i % 4 === 0;
@@ -442,7 +478,10 @@ export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string
       location: pick(LOCALITIES, i),
       requirement: pick([Requirement.BUY, Requirement.RENT, Requirement.SELL], i),
       propertyType: pick(PROPERTY_TYPES, i),
-      configuration: pick(['2 BHK', '3 BHK', '200 sq yd plot', '150 sq yd plot', 'Shop 400 sqft'], i),
+      configuration: pick(
+        ['Hiring: 10 sales reps', 'HRBP — hybrid', 'Contract: 25 FTE', 'Leadership search', 'Warehouse staffing 40', 'Office lease 5k sqft'],
+        i,
+      ),
       budgetMin: 30_00_000 + rand(i, 20) * 1_00_000,
       budgetMax: 75_00_000 + rand(i + 1, 40) * 1_00_000,
       source: isMeta ? pick([LeadSource.META_FACEBOOK, LeadSource.META_INSTAGRAM, LeadSource.META_WHATSAPP], i) : source,
@@ -463,7 +502,7 @@ export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string
       metaLeadgenId: isMeta ? `demo-seed-${String(i + 1).padStart(3, '0')}` : null,
       metaCampaignId: isMeta ? campaign.id : null,
       metaCampaignName: isMeta ? campaign.name : null,
-      metaFormName: isMeta ? 'Plot interest — Instant Form' : null,
+      metaFormName: isMeta ? pick(['Staffing inquiry', 'Recruitment — Instant Form', 'HR consulting callback'], i) : null,
       metaPlatform: isMeta ? pick(['facebook', 'instagram'], i) : null,
       metaIsOrganic: isMeta ? i % 11 === 0 : null,
       ...(isMeta
@@ -544,9 +583,9 @@ export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string
   });
 
   await prisma.adInsightReport.createMany({
-    data: [1, 2, 3, 4].map((n) => ({
+    data: Array.from({ length: 12 }, (_, idx) => idx + 1).map((n) => ({
       adId: `demo-ad-${n}`,
-      adName: `Demo creative #${n} — YEIDA plots`,
+      adName: `Demo creative #${n} — BlueOrbit HQ ${pick(['Recruitment', 'Staffing', 'HR consulting'], n)}`,
       metrics: { spend: 12000 + n * 800, leads: 18 + n * 3, cpl: 640 - n * 20, impressions: 45000 + n * 5000 },
       advice: {
         verdict: pick(['SCALE', 'KEEP', 'FIX', 'PAUSE'] as const, n),
@@ -627,20 +666,38 @@ export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string
   await seedConversation(
     {
       kind: 'group',
-      name: 'Sales — Greater Noida',
+      name: 'Recruitment — Gurugram',
       creator: teamLeadUsers[0]!.id,
-      memberIds: [admin.id, ...salesUsers.slice(0, 7).map((u) => u.id)],
+      memberIds: [admin.id, ...salesUsers.slice(0, 10).map((u) => u.id)],
     },
-    14,
+    22,
   );
   await seedConversation(
     {
       kind: 'group',
-      name: 'Lead ops',
+      name: 'Staffing — Pan India',
+      creator: teamLeadUsers[3]!.id,
+      memberIds: [admin.id, ...salesUsers.slice(10, 22).map((u) => u.id)],
+    },
+    18,
+  );
+  await seedConversation(
+    {
+      kind: 'group',
+      name: 'Client success & HR consulting',
       creator: admin.id,
       memberIds: [...teamLeadUsers.map((t) => t.id), accounts.id],
     },
-    10,
+    16,
+  );
+  await seedConversation(
+    {
+      kind: 'group',
+      name: 'Meta lead ops',
+      creator: teamLeadUsers[1]!.id,
+      memberIds: [...teamLeadUsers.slice(0, 3).map((t) => t.id), ...salesUsers.slice(0, 5).map((u) => u.id)],
+    },
+    14,
   );
 
   await prisma.auditLog.createMany({
@@ -662,7 +719,7 @@ export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string
     ],
   });
 
-  const teamCount = 24;
+  const teamCount = 2 + teamLeadUsers.length + salesUsers.length;
   console.log(`✔ Demo team: ${teamCount} users (password ${DEMO_PASSWORD})`);
   console.log(`✔ Demo properties: ${properties.length}`);
   console.log(`✔ Demo customers: ${customers.length}`);

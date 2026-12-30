@@ -50,8 +50,8 @@ In Render → `blueorbit-crm-api` → **Environment**:
 
 | Variable       | Value                          |
 |----------------|--------------------------------|
-| `APP_URL`      | Your Vercel URL                |
-| `CORS_ORIGINS` | Same Vercel URL                |
+| `APP_URL`      | `https://blueorbithq.com` (or your Vercel URL until DNS is wired) |
+| `CORS_ORIGINS` | Same as `APP_URL`                |
 
 Redeploy API (or wait for automatic restart).
 

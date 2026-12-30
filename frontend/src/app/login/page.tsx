@@ -8,6 +8,7 @@ import { Suspense, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { Logo } from '@/components/layout/logo';
+import { BRAND_LEGAL_NAME, BRAND_TAGLINE, BRAND_SITE_URL } from '@/lib/brand';
 import { Button } from '@/components/ui/button';
 import { Field, Input } from '@/components/ui/form-controls';
 import { api, errorMessage } from '@/lib/api';
@@ -31,7 +32,7 @@ export default function LoginPage() {
           </div>
           <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Welcome back</h1>
           <p className="mt-1.5 text-sm text-slate-500">
-            Sign in to manage your leads, properties and customers.
+            Sign in to manage leads, pipeline, and client relationships for {BRAND_LEGAL_NAME}.
           </p>
           <Suspense>
             <LoginForm />
@@ -136,17 +137,15 @@ function BrandPanel() {
       <div className="bg-gold-500/10 pointer-events-none absolute -right-32 -bottom-32 size-[28rem] rounded-full blur-3xl" />
       <Logo className="relative" />
       <div className="relative max-w-md">
-        <p className="text-gold-400 text-sm font-medium tracking-wide uppercase">
-          Smarter CRM. Stronger business.
-        </p>
+        <p className="text-gold-400 text-sm font-medium tracking-wide uppercase">{BRAND_TAGLINE}</p>
         <h2 className="mt-4 text-4xl leading-tight font-semibold text-white">
-          Every Meta lead, called on time. Every deal, tracked to the end.
+          Build stronger teams. Scale smarter.
         </h2>
         <ul className="text-brand-200 mt-8 space-y-3">
           {[
-            'Facebook & Instagram leads arrive instantly and are auto-assigned',
-            'Follow-ups and overdue alerts for every sales person',
-            'Clear pipeline for team leads and management',
+            'Consulting, HR, recruitment & staffing inquiries in one pipeline',
+            'Meta and website leads routed to the right owner automatically',
+            'Pan-India coordination for team leads and leadership',
           ].map((t) => (
             <li key={t} className="flex items-start gap-3 text-[15px]">
               <span className="bg-gold-400 mt-2 size-1.5 shrink-0 rounded-full" />
@@ -156,7 +155,11 @@ function BrandPanel() {
         </ul>
       </div>
       <p className="text-brand-400 relative text-xs">
-        © {new Date().getFullYear()} Blue Orbit HQ Pvt. Ltd.
+        © {new Date().getFullYear()}{' '}
+        <a href={BRAND_SITE_URL} className="hover:text-brand-200 underline-offset-2 hover:underline">
+          {BRAND_LEGAL_NAME}
+        </a>
+        . All rights reserved.
       </p>
     </div>
   );

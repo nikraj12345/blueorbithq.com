@@ -59,7 +59,7 @@ export const envSchema = z.object({
   NOTIFY_EMAIL_ENABLED: z.string().default('no').transform(yesNo),
   GMAIL_USER: z.string().default(''),
   GMAIL_APP_PASSWORD: z.string().default(''),
-  NOTIFY_FROM_NAME: z.string().default('Blue Orbit CRM'),
+  NOTIFY_FROM_NAME: z.string().default('BlueOrbit HQ CRM'),
   NOTIFY_EMAIL_TO: z.string().default('').transform(csv),
   NOTIFY_WHATSAPP_ENABLED: z.string().default('no').transform(yesNo),
   WHATSAPP_ACCESS_TOKEN: z.string().default(''),

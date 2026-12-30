@@ -1,6 +1,7 @@
-# Blue Orbit CRM
+# BlueOrbit HQ CRM
 
-Real estate CRM for **Blue Orbit HQ Pvt. Ltd.** All leads come from **Meta Lead Ads**
+Pipeline CRM for **[BlueOrbit HQ](https://blueorbithq.com)** — *People. Performance. Growth.*  
+Leads come from **Meta Lead Ads**
 (Facebook and Instagram Instant Forms), plus manual entries for walk-ins, calls and referrals.
 
 This repository contains **Phase 1**: dashboard, leads (with the Meta integration),
@@ -50,7 +51,8 @@ and the auth cookies stay first-party.
 
 ### Demo logins (only when `SEED_DEMO_DATA=true`)
 
-Seeds **25 accounts** (super admin + 24 demo users), **100 leads** (all pipeline stages), **42 properties**, **28 customers**, internal **chats**, Meta simulation rows, and sample AI insight reports. Set `DEMO_MODE=true` in `backend/.env` to show a banner in the UI.
+Seeds **~43 team accounts** (super admin + admin, accounts, 5 team leads, 35 sales), **400 leads**, **120 properties**, **90 customers**, rich **chats**, Meta simulation rows, and sample AI insight reports. Set `DEMO_MODE=true` in `backend/.env` to show a banner in the UI.  
+After upgrading seed size on Render, run once with `SEED_DEMO_RESET=true` then set it back to `false`.
 
 | Role | Email | Password |
 | --- | --- | --- |

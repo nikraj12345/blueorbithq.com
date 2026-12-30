@@ -37,8 +37,8 @@ async function bootstrap(): Promise<void> {
 
   if (!isProd) {
     const doc = new DocumentBuilder()
-      .setTitle('Blue Orbit CRM API')
-      .setDescription('REST API for the Blue Orbit real estate CRM')
+      .setTitle('BlueOrbit HQ CRM API')
+      .setDescription('REST API for the BlueOrbit HQ client pipeline CRM')
       .setVersion('1.0')
       .addCookieAuth('ee_at')
       .build();

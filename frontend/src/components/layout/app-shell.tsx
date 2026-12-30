@@ -174,7 +174,7 @@ function useTopbarMeta(openCount?: number) {
     };
   }
   return {
-    title: 'Blue Orbit',
+    title: 'BlueOrbit HQ',
     sub: `${today} · ${ROLE_LABEL[user.role]}`,
   };
 }

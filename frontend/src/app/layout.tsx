@@ -1,13 +1,15 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
+import { BRAND_PRODUCT_NAME, BRAND_TAGLINE } from '@/lib/brand';
 import './globals.css';
 import { Providers } from './providers';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: { default: 'Blue Orbit CRM', template: '%s · Blue Orbit CRM' },
-  description: 'Real estate CRM for Blue Orbit HQ Pvt. Ltd.',
+  title: { default: BRAND_PRODUCT_NAME, template: `%s · ${BRAND_PRODUCT_NAME}` },
+  description: `${BRAND_TAGLINE} Client growth and pipeline CRM for ${BRAND_PRODUCT_NAME.replace(' CRM', '')}.`,
+  metadataBase: new URL('https://blueorbithq.com'),
   robots: { index: false, follow: false },
 };
 

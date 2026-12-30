@@ -36,7 +36,7 @@ export function Logo({ className, light = true }: { className?: string; light?: 
         <div
           className={cn('text-[15px] font-bold tracking-[-0.01em]', light ? 'text-white' : 'text-brand-900')}
         >
-          blueorbit <span className="text-gold-500">hq</span>
+          BlueOrbit <span className="text-gold-500">HQ</span>
         </div>
         <div
           className={cn(
@@ -44,7 +44,7 @@ export function Logo({ className, light = true }: { className?: string; light?: 
             light ? 'text-[#9aa7c7]' : 'text-slate-500',
           )}
         >
-          REAL ESTATE CRM
+          People · Performance · Growth
         </div>
       </div>
     </div>
