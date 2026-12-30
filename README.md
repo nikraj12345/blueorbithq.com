@@ -48,7 +48,7 @@ and the auth cookies stay first-party.
 
 ### Demo logins (only when `SEED_DEMO_DATA=true`)
 
-Seeds **~43 team accounts** (super admin + admin, accounts, 5 team leads, 35 sales), **400 leads**, **120 properties**, **90 customers**, rich **chats**, Meta simulation rows, and sample AI insight reports. Set `DEMO_MODE=true` in `backend/.env` to show a banner in the UI.  
+Seeds **~43 team accounts** (super admin + admin, accounts, 5 team leads, 35 sales), **1,000 enquiries**, **250 open mandates**, **200 clients**, rich **chats**, Meta simulation rows, and sample AI insight reports. Set `DEMO_MODE=true` in `backend/.env` to show a banner in the UI.  
 After upgrading seed size on Render, run once with `SEED_DEMO_RESET=true` then set it back to `false`.
 
 | Role | Email | Password |
