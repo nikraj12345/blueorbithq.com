@@ -1,0 +1,45 @@
+# Render Blueprint — API only. Postgres: Neon (set DATABASE_URL when prompted).
+# Deploy: https://dashboard.render.com/blueprint → Connect repo → Apply
+# After Vercel deploy, set APP_URL and CORS_ORIGINS to your Vercel URL.
+
+services:
+  - type: web
+    name: blueorbit-crm-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: backend
+    buildCommand: npm ci && npx prisma generate && npm run build
+    startCommand: npx prisma migrate deploy && SEED_DEMO_DATA=true npx prisma db seed && node dist/main.js
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "4000"
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DEMO_MODE
+        value: "true"
+      - key: SEED_DEMO_DATA
+        value: "true"
+      - key: SEED_DEMO_RESET
+        value: "false"
+      - key: APP_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: NOTIFY_EMAIL_ENABLED
+        value: "no"
+      - key: NOTIFY_WHATSAPP_ENABLED
+        value: "no"
+      - key: META_RECONCILIATION_ENABLED
+        value: "false"
+      - key: META_SYNC_INTERVAL_MINUTES
+        value: "0"
+      - key: MAILBOX_ENABLED
+        value: "no"
