@@ -2,10 +2,26 @@
 
 HR/stakeholder demo with sample data (`DEMO_MODE=true`, demo seed on API start).
 
+## Local demo env files
+
+| File | Use |
+|------|-----|
+| `backend/.env.demo.example` | Copy to `backend/.env` — demo seed + banner + Meta/alerts off |
+| `frontend/.env.demo.example` | Copy to `frontend/.env.local` — `API_URL` for the API |
+
+```bash
+cp backend/.env.demo.example backend/.env
+cp frontend/.env.demo.example frontend/.env.local
+docker compose up -d
+cd backend && npm run db:deploy && npm run db:seed:demo && npm run dev
+# new terminal: cd frontend && npm run dev
+```
+
 ## 1. Neon — Postgres (free)
 
 1. [console.neon.tech](https://console.neon.tech) → New project → name e.g. `blueorbit-crm-demo`.
-2. Copy the **pooled** connection string (`?sslmode=require`).
+2. Copy the **direct** connection string for Render (`?sslmode=require`).  
+   (Pooled URLs can fail Prisma migrations; pooled is fine for the app later if you split envs.)
 3. Keep it for step 2.
 
 ## 2. Render — API (free)
