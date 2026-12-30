@@ -105,7 +105,7 @@ function useTopbarMeta(openCount?: number) {
   if (pathname === '/leads') {
     return {
       title: 'Enquiries',
-      sub: `${openCount ?? 0} active · Meta, website & direct`,
+      sub: `${openCount ?? 0} open pipeline · use Won / All tabs for placed & lost`,
     };
   }
   if (pathname.startsWith('/leads/')) {

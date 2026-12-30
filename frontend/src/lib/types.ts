@@ -165,6 +165,8 @@ export interface LeadCounts {
   followUpToday: number;
   overdue: number;
   unassigned: number;
+  won: number;
+  lost: number;
 }
 
 export type LeadStatusCounts = Record<LeadStatus, number>;

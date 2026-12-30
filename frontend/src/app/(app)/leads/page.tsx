@@ -38,6 +38,8 @@ import {
   LEAD_SOURCES,
   LEAD_STATUS,
   LEAD_STATUSES,
+  LEAD_STATUSES,
+  OPEN_PIPELINE,
   PIPELINE,
   TEMPERATURE,
 } from '@/lib/constants';
@@ -200,10 +202,30 @@ function LeadsScreen() {
           },
         ]
       : []),
-    { value: 'won' as const, label: 'Won' },
-    { value: 'lost' as const, label: 'Lost' },
-    { value: 'all' as const, label: 'All' },
+    { value: 'won' as const, label: 'Won', count: counts.data?.won },
+    { value: 'lost' as const, label: 'Lost', count: counts.data?.lost },
+    {
+      value: 'all' as const,
+      label: 'All',
+      count:
+        counts.data != null
+          ? counts.data.open + counts.data.won + counts.data.lost
+          : undefined,
+    },
   ];
+
+  const pipelineStages = useMemo((): LeadStatus[] => {
+    switch (view) {
+      case 'won':
+        return ['WON'];
+      case 'lost':
+        return ['LOST'];
+      case 'all':
+        return [...LEAD_STATUSES];
+      default:
+        return [...OPEN_PIPELINE];
+    }
+  }, [view]);
 
   const hasFilters = !!(
     state.q ||
@@ -444,6 +466,7 @@ function LeadsScreen() {
               <div className="flex h-0 min-h-0 flex-1 overflow-x-auto overflow-y-hidden overscroll-x-contain">
                 <KanbanBoard
                   items={items}
+                  stages={pipelineStages}
                   statusCounts={statusCounts.data}
                   isFetching={isFetching && !isFetchingNextPage}
                   onOpenLead={(id) => router.push(`/leads/${id}`)}
@@ -647,6 +670,7 @@ function LeadsScreen() {
 
 function KanbanBoard({
   items,
+  stages,
   statusCounts,
   isFetching,
   onOpenLead,
@@ -655,6 +679,7 @@ function KanbanBoard({
   onColumnScroll,
 }: {
   items: LeadListItem[];
+  stages: LeadStatus[];
   statusCounts?: Record<LeadStatus, number>;
   isFetching: boolean;
   onOpenLead: (id: string) => void;
@@ -669,7 +694,7 @@ function KanbanBoard({
         isFetching && 'opacity-60',
       )}
     >
-      {PIPELINE.map((st) => {
+      {stages.map((st) => {
         const colLeads = items.filter((l) => l.status === st);
         return (
           <div

@@ -156,7 +156,7 @@ export class LeadsService {
     const base: Prisma.LeadWhereInput = { AND: [leadScope(actor), { deletedAt: null }] };
     const now = new Date();
     const open = { status: { notIn: CLOSED_STATUSES } };
-    const [all, fresh, today, overdue, unassigned] = await this.prisma.$transaction([
+    const [all, fresh, today, overdue, unassigned, won, lost] = await this.prisma.$transaction([
       this.prisma.lead.count({ where: { AND: [base, open] } }),
       this.prisma.lead.count({ where: { AND: [base, { status: LeadStatus.NEW }] } }),
       this.prisma.lead.count({
@@ -164,8 +164,10 @@ export class LeadsService {
       }),
       this.prisma.lead.count({ where: { AND: [base, open, { nextFollowUpAt: { lt: now } }] } }),
       this.prisma.lead.count({ where: { AND: [base, open, { ownerId: null }] } }),
+      this.prisma.lead.count({ where: { AND: [base, { status: LeadStatus.WON }] } }),
+      this.prisma.lead.count({ where: { AND: [base, { status: LeadStatus.LOST }] } }),
     ]);
-    return { open: all, new: fresh, followUpToday: today, overdue, unassigned };
+    return { open: all, new: fresh, followUpToday: today, overdue, unassigned, won, lost };
   }
 
   /** Per-stage totals for the pipeline board (same filters as the list, including tab/search). */

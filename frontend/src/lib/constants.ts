@@ -40,7 +40,10 @@ export const LEAD_STATUSES: LeadStatus[] = [
   'WON',
   'LOST',
 ];
+/** Kanban columns including Won (not Lost). */
 export const PIPELINE: LeadStatus[] = LEAD_STATUSES.filter((s) => s !== 'LOST');
+/** Active pipeline only — matches the Open tab API filter (excludes Won & Lost). */
+export const OPEN_PIPELINE: LeadStatus[] = LEAD_STATUSES.filter((s) => s !== 'LOST' && s !== 'WON');
 
 export const LEAD_STATUS: Record<LeadStatus, { label: string; tone: Tone; color: string }> = {
   NEW: { label: 'New enquiry', tone: 'sky', color: '#0ea5e9' },
