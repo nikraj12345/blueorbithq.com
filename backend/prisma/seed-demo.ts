@@ -300,15 +300,26 @@ async function demoAlreadySeeded(prisma: PrismaClient) {
 }
 
 export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string) {
-  if (isReset()) {
-    console.log('↺ SEED_DEMO_RESET: clearing previous demo data…');
-    await wipeDemoData(prisma, superAdminEmail);
-  } else if (await demoAlreadySeeded(prisma)) {
+  if (!isReset() && (await demoAlreadySeeded(prisma))) {
     console.log(
       `↷ Demo data already present (${DEMO_ALREADY_SEEDED_MIN_LEADS}+ demo leads). Set SEED_DEMO_RESET=true to re-seed.`,
     );
     return;
   }
+
+  if (isReset()) {
+    console.log('↺ SEED_DEMO_RESET: clearing previous demo data…');
+  } else {
+    const staleLeads = await prisma.lead.count({
+      where: {
+        OR: [{ phone: { startsWith: '+9199000' } }, { metaLeadgenId: { startsWith: 'demo-seed-' } }],
+      },
+    });
+    if (staleLeads > 0) {
+      console.log(`↺ Clearing partial demo data (${staleLeads} leads) before full seed…`);
+    }
+  }
+  await wipeDemoData(prisma, superAdminEmail);
 
   const superAdmin = await prisma.user.findUnique({
     where: { email: superAdminEmail.toLowerCase() },
@@ -726,7 +737,7 @@ export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string
       creator: teamLeadUsers[0]!.id,
       memberIds: [admin.id, ...salesUsers.slice(0, 10).map((u) => u.id)],
     },
-    28,
+    22,
   );
   await seedConversation(
     {
@@ -735,7 +746,7 @@ export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string
       creator: teamLeadUsers[3]!.id,
       memberIds: [admin.id, ...salesUsers.slice(10, 22).map((u) => u.id)],
     },
-    26,
+    18,
   );
   await seedConversation(
     {
@@ -744,7 +755,7 @@ export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string
       creator: admin.id,
       memberIds: [...teamLeadUsers.map((t) => t.id), accounts.id],
     },
-    22,
+    16,
   );
   await seedConversation(
     {
@@ -753,16 +764,7 @@ export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string
       creator: teamLeadUsers[1]!.id,
       memberIds: [...teamLeadUsers.slice(0, 3).map((t) => t.id), ...salesUsers.slice(0, 5).map((u) => u.id)],
     },
-    20,
-  );
-  await seedConversation(
-    {
-      kind: 'group',
-      name: 'Hyderabad & South hiring desk',
-      creator: teamLeadUsers[4]!.id,
-      memberIds: [admin.id, ...salesUsers.slice(22, 35).map((u) => u.id)],
-    },
-    18,
+    14,
   );
 
   await prisma.auditLog.createMany({
@@ -780,20 +782,6 @@ export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string
         entityType: 'user',
         changes: { demo: true, email: spec.admin.email },
         createdAt: new Date(now - 30 * 86_400_000),
-      },
-      {
-        actorId: teamLeadUsers[0]!.id,
-        action: 'lead.bulk_assign',
-        entityType: 'lead',
-        changes: { demo: true, count: 12 },
-        createdAt: new Date(now - 5 * 86_400_000),
-      },
-      {
-        actorId: admin.id,
-        action: 'property.update',
-        entityType: 'property',
-        changes: { demo: true, field: 'status' },
-        createdAt: new Date(now - 7 * 86_400_000),
       },
     ],
   });
