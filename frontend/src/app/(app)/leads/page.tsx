@@ -216,7 +216,6 @@ function LeadsScreen() {
     state.to
   );
   const items = useMemo(() => data?.pages.flatMap((p) => p.items) ?? [], [data?.pages]);
-  const total = data?.pages[0]?.total ?? 0;
   const allSelected = items.length > 0 && items.every((l) => selected.has(l.id));
 
   const exportCsv = async () => {
@@ -453,12 +452,6 @@ function LeadsScreen() {
                   onColumnScroll={onScrollLoadMore}
                 />
               </div>
-              <LeadsScrollFooter
-                loaded={items.length}
-                total={total}
-                isLoadingMore={isFetchingNextPage}
-                hasMore={!!hasNextPage}
-              />
             </>
           )}
         </div>
@@ -638,14 +631,6 @@ function LeadsScreen() {
             </div>
           )}
 
-          {!isLoading && items.length > 0 && (
-            <LeadsScrollFooter
-              loaded={items.length}
-              total={total}
-              isLoadingMore={isFetchingNextPage}
-              hasMore={!!hasNextPage}
-            />
-          )}
         </div>
       )}
 
@@ -656,32 +641,6 @@ function LeadsScreen() {
         leadIds={[...selected]}
         onDone={() => setSelected(new Set())}
       />
-    </div>
-  );
-}
-
-function LeadsScrollFooter({
-  loaded,
-  total,
-  isLoadingMore,
-  hasMore,
-}: {
-  loaded: number;
-  total: number;
-  isLoadingMore: boolean;
-  hasMore: boolean;
-}) {
-  return (
-    <div className="flex min-h-10 shrink-0 flex-col items-center justify-center gap-1 border-t border-[#F5F6FA] py-3 text-center text-[12px] text-[#64748B]">
-      {isLoadingMore ? (
-        <span>Loading more leads…</span>
-      ) : hasMore ? (
-        <span>
-          Showing {loaded} of {total} · scroll down for 20 more
-        </span>
-      ) : total > 0 ? (
-        <span>All {total} leads loaded</span>
-      ) : null}
     </div>
   );
 }
