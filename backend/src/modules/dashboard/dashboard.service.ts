@@ -1,7 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { LeadStatus, ListingType, type Prisma, PropertyStatus, Role } from '@prisma/client';
 import { isAdminLike, leadScope } from '../../common/access/access-policy';
-import { metaLeadWhere } from '../../common/lead-filters';
 import type { AuthUser } from '../../common/auth/auth-user';
 import { addDays, endOfIstDay, istDateKey, startOfIstDay, startOfIstMonth } from '../../common/utils/time';
 import { PrismaService } from '../../prisma/prisma.service';
@@ -47,7 +46,7 @@ export class DashboardService {
     const monthStart = startOfIstMonth(now);
     const trendStart = startOfIstDay(addDays(now, -(TREND_DAYS - 1)));
 
-    const scope: Prisma.LeadWhereInput = { AND: [leadScope(actor), { deletedAt: null }, metaLeadWhere] };
+    const scope: Prisma.LeadWhereInput = { AND: [leadScope(actor), { deletedAt: null }] };
     const where = (extra: Prisma.LeadWhereInput): Prisma.LeadWhereInput => ({ AND: [scope, extra] });
     const open = { status: { notIn: CLOSED_STATUSES } };
 

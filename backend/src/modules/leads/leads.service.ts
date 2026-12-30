@@ -8,7 +8,6 @@ import {
 import { NotificationsService } from '../notifications/notifications.service';
 import { CustomerType, LeadActivityType, LeadStatus, Prisma, Requirement, Role } from '@prisma/client';
 import { canAssignLeadTo, isAdminLike, leadScope } from '../../common/access/access-policy';
-import { metaLeadWhere } from '../../common/lead-filters';
 import type { AuthUser } from '../../common/auth/auth-user';
 import { paginate, skipTake } from '../../common/dto/pagination.dto';
 import type { RequestMeta } from '../../common/http/request-meta';
@@ -90,7 +89,7 @@ export class LeadsService {
   // ---------------------------------------------------------------------------
 
   buildListWhere(actor: AuthUser, q: ListLeadsQuery): Prisma.LeadWhereInput {
-    const and: Prisma.LeadWhereInput[] = [leadScope(actor), { deletedAt: null }, metaLeadWhere];
+    const and: Prisma.LeadWhereInput[] = [leadScope(actor), { deletedAt: null }];
     const now = new Date();
 
     if (q.q) {
@@ -154,7 +153,7 @@ export class LeadsService {
 
   /** Counts for the quick-filter tabs on the leads screen. */
   async counts(actor: AuthUser) {
-    const base: Prisma.LeadWhereInput = { AND: [leadScope(actor), { deletedAt: null }, metaLeadWhere] };
+    const base: Prisma.LeadWhereInput = { AND: [leadScope(actor), { deletedAt: null }] };
     const now = new Date();
     const open = { status: { notIn: CLOSED_STATUSES } };
     const [all, fresh, today, overdue, unassigned] = await this.prisma.$transaction([
