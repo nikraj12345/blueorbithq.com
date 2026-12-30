@@ -1,9 +1,12 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
+import { BarChart3 } from 'lucide-react';
+import { FeatureUnavailable } from '@/components/layout/feature-unavailable';
 import { Select } from '@/components/ui/form-controls';
 import { Skeleton } from '@/components/ui/misc';
 import { api, errorMessage, type QueryParams } from '@/lib/api';
+import { isIntegrationUnavailable } from '@/lib/integration-errors';
 import { formatDate } from '@/lib/format';
 
 export interface Metrics {
@@ -76,13 +79,28 @@ export function Panel({
 }
 
 export function Loading({ error }: { error: unknown }) {
-  return error ? (
-    <p className="rounded-[18px] border border-rose-200 bg-rose-50 p-4 text-[13px] text-rose-700">
-      {errorMessage(error)}
-    </p>
-  ) : (
-    <Skeleton className="h-[300px] rounded-[18px]" />
-  );
+  if (error) {
+    if (isIntegrationUnavailable(error)) {
+      return (
+        <FeatureUnavailable
+          code="503"
+          icon={BarChart3}
+          title="Ad reports unavailable"
+          description={
+            errorMessage(error) +
+            ' Connect Meta in Settings or use a deployment with reporting credentials configured.'
+          }
+          compact
+        />
+      );
+    }
+    return (
+      <p className="rounded-[18px] border border-rose-200 bg-rose-50 p-4 text-[13px] text-rose-700">
+        {errorMessage(error)}
+      </p>
+    );
+  }
+  return <Skeleton className="h-[300px] rounded-[18px]" />;
 }
 
 export function AdSelect({

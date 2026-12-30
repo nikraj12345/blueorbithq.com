@@ -7,8 +7,11 @@ import { Breakdowns, Trends, VideoReport } from '@/components/reports/analysis';
 import { Compare } from '@/components/reports/compare';
 import { AdSelect, Loading, useOverview } from '@/components/reports/shared';
 import { Select } from '@/components/ui/form-controls';
-import { EmptyState, SegmentedTabs } from '@/components/ui/misc';
+import { FeatureUnavailable } from '@/components/layout/feature-unavailable';
+import { SegmentedTabs, Skeleton } from '@/components/ui/misc';
+import { errorMessage } from '@/lib/api';
 import { useUser } from '@/lib/auth';
+import { isForbidden, isIntegrationUnavailable } from '@/lib/integration-errors';
 import { can } from '@/lib/permissions';
 
 type Tab = 'trends' | 'breakdowns' | 'video' | 'compare' | 'summary' | 'controls' | 'audiences';
@@ -18,10 +21,46 @@ export default function AdReportsPage() {
   const [tab, setTab] = useState<Tab>('trends');
   const [days, setDays] = useState(30);
   const [adId, setAdId] = useState('');
-  const { data, error } = useOverview(days);
+  const { data, error, isLoading, isError } = useOverview(days);
 
-  if (!can.viewMetaAds(role))
-    return <EmptyState icon={BarChart3} title="Not available" description="Ask an admin for access." />;
+  if (!can.viewMetaAds(role)) {
+    return (
+      <FeatureUnavailable
+        code="403"
+        icon={BarChart3}
+        title="Ad Reports not available"
+        description="Only admins and team leads can view ad reports. Ask your admin for access."
+      />
+    );
+  }
+
+  if (isLoading && !data) {
+    return <Skeleton className="h-[min(60vh,520px)] rounded-[18px]" />;
+  }
+
+  if (isError && !data) {
+    if (isForbidden(error)) {
+      return (
+        <FeatureUnavailable
+          code="403"
+          icon={BarChart3}
+          title="Ad Reports not available"
+          description="Your account doesn’t have permission to view this page."
+        />
+      );
+    }
+    return (
+      <FeatureUnavailable
+        code={isIntegrationUnavailable(error) ? '503' : '503'}
+        icon={BarChart3}
+        title="Ad Reports unavailable"
+        description={
+          errorMessage(error) +
+          ' Connect Meta in Settings, or use a deployment with META_* credentials configured.'
+        }
+      />
+    );
+  }
 
   const superAdmin = role === 'SUPER_ADMIN';
   const items: { value: Tab; label: string }[] = [

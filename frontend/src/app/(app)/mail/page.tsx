@@ -24,8 +24,9 @@ import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input, Textarea } from '@/components/ui/form-controls';
-import { EmptyState, Pagination, Skeleton } from '@/components/ui/misc';
-import { api, downloadFile } from '@/lib/api';
+import { FeatureUnavailable } from '@/components/layout/feature-unavailable';
+import { Pagination, Skeleton } from '@/components/ui/misc';
+import { api, downloadFile, errorMessage } from '@/lib/api';
 import {
   filesToMailAttachments,
   formatMailFileSize,
@@ -45,6 +46,7 @@ import {
   type MailMessageDetail,
   type MailThreadItem,
 } from '@/lib/types';
+import { isIntegrationUnavailable } from '@/lib/integration-errors';
 import { cn } from '@/lib/utils';
 
 function formatMailListDate(iso: string): string {
@@ -278,7 +280,12 @@ export default function MailPage() {
 function MailScreen() {
   const user = useUser();
   const allowed = can.viewMailInbox(user.role);
-  const { data: accountsData, isLoading: accountsLoading } = useMailAccounts(allowed);
+  const {
+    data: accountsData,
+    isLoading: accountsLoading,
+    isError: accountsError,
+    error: accountsLoadError,
+  } = useMailAccounts(allowed);
 
   const accounts = accountsData?.accounts ?? [];
   const [mailbox, setMailbox] = useState<string | undefined>();
@@ -489,7 +496,14 @@ function MailScreen() {
   };
 
   if (!allowed) {
-    return <EmptyState icon={Mail} title="Only Super Admin can use Mail inbox" />;
+    return (
+      <FeatureUnavailable
+        code="403"
+        icon={Mail}
+        title="Mail inbox not available"
+        description="Only the Super Admin can open company mail on this deployment."
+      />
+    );
   }
 
   if (accountsLoading) {
@@ -501,12 +515,21 @@ function MailScreen() {
     );
   }
 
-  if (!accounts.length) {
+  if (accountsError || !accounts.length) {
+    const desc =
+      accountsLoadError && isIntegrationUnavailable(accountsLoadError)
+        ? errorMessage(accountsLoadError)
+        : 'Set MAILBOX_ENABLED=yes and mailbox credentials on the API, then restart the service.';
     return (
-      <EmptyState
+      <FeatureUnavailable
+        code="503"
         icon={Mail}
-        title="Mail not configured"
-        description="Set MAILBOX_ENABLED=yes and mailbox credentials in backend .env, then restart the API."
+        title="Mail not available"
+        description={
+          accountsLoadError && !isIntegrationUnavailable(accountsLoadError)
+            ? errorMessage(accountsLoadError)
+            : desc
+        }
       />
     );
   }

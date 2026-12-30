@@ -7,8 +7,10 @@ import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { FeatureUnavailable } from '@/components/layout/feature-unavailable';
 import { EmptyState, Skeleton } from '@/components/ui/misc';
-import { api } from '@/lib/api';
+import { api, errorMessage } from '@/lib/api';
+import { isForbidden, isIntegrationUnavailable } from '@/lib/integration-errors';
 import { useUser } from '@/lib/auth';
 import type { Tone } from '@/lib/constants';
 import { formatDateTime, formatINR, timeAgo } from '@/lib/format';
@@ -65,10 +67,11 @@ export default function AiInsightsPage() {
   const user = useUser();
   const qc = useQueryClient();
   const [adId, setAdId] = useState('');
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error } = useQuery({
     queryKey: ['ai-insights'],
     queryFn: () => api<Overview>('/integrations/meta/ai-insights'),
     refetchInterval: (q) => (q.state.data?.running ? 4000 : 60_000),
+    retry: false,
   });
   const run = useMutation({
     mutationFn: () => api('/integrations/meta/ai-insights/run', { method: 'POST' }),
@@ -79,7 +82,52 @@ export default function AiInsightsPage() {
     onError: (e) => toast.error(e.message),
   });
 
-  if (isLoading || !data) return <Skeleton className="h-96 rounded-[18px]" />;
+  if (!can.viewMetaAds(user.role)) {
+    return (
+      <FeatureUnavailable
+        code="403"
+        icon={Sparkles}
+        title="AI Insights not available"
+        description="Only admins and team leads can open this page. Ask your admin if you need access."
+      />
+    );
+  }
+
+  if (isLoading) return <Skeleton className="h-96 rounded-[18px]" />;
+
+  if (isError || !data) {
+    if (isForbidden(error)) {
+      return (
+        <FeatureUnavailable
+          code="403"
+          icon={Sparkles}
+          title="AI Insights not available"
+          description="Your account doesn’t have permission to view AI Insights."
+        />
+      );
+    }
+    if (isIntegrationUnavailable(error)) {
+      return (
+        <FeatureUnavailable
+          code="503"
+          icon={Sparkles}
+          title="AI Insights unavailable"
+          description={
+            errorMessage(error) +
+            ' On demo hosting, add GEMINI_API_KEY and Meta credentials on the API, or use seeded sample insights from Meta Ads.'
+          }
+        />
+      );
+    }
+    return (
+      <FeatureUnavailable
+        code="503"
+        icon={Sparkles}
+        title="Couldn’t load AI Insights"
+        description={errorMessage(error)}
+      />
+    );
+  }
 
   const report = data.reports.find((r) => r.adId === adId) ?? data.reports[0];
 

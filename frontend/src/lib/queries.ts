@@ -221,6 +221,7 @@ export const useMailAccounts = (enabled: boolean) =>
     enabled,
     refetchInterval: MAIL_REFRESH_INTERVAL_MS,
     refetchIntervalInBackground: false,
+    retry: false,
   });
 
 export const useMailMessages = (
