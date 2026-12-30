@@ -129,10 +129,10 @@ const CHAT_SNIPPETS = [
   'HR consulting deck sent — awaiting sign-off.',
 ] as const;
 
-const DEMO_LEAD_COUNT = 1_000;
-const DEMO_PROPERTY_COUNT = 250;
-const DEMO_CUSTOMER_COUNT = 200;
-const DEMO_ALREADY_SEEDED_MIN_LEADS = 900;
+const DEMO_LEAD_COUNT = 400;
+const DEMO_PROPERTY_COUNT = 120;
+const DEMO_CUSTOMER_COUNT = 90;
+const DEMO_ALREADY_SEEDED_MIN_LEADS = 350;
 
 const SERVICE_LINES = [
   'Business Consulting',
@@ -463,7 +463,7 @@ export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string
   });
 
   const priceHistory: Prisma.PropertyPriceHistoryCreateManyInput[] = [];
-  for (let i = 0; i < 72; i++) {
+  for (let i = 0; i < 36; i++) {
     const p = properties[i]!;
     priceHistory.push({
       propertyId: p.id,
@@ -603,7 +603,7 @@ export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string
       actorId,
       createdAt: new Date(base),
     });
-    const extra = 3 + rand(i, 5);
+    const extra = 2 + rand(i, 4);
     for (let j = 0; j < extra; j++) {
       const type = pick(activityTypes, i + j);
       activityRows.push({
@@ -639,7 +639,7 @@ export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string
   });
 
   await prisma.adInsightReport.createMany({
-    data: Array.from({ length: 24 }, (_, idx) => idx + 1).map((n) => ({
+    data: Array.from({ length: 12 }, (_, idx) => idx + 1).map((n) => ({
       adId: `demo-ad-${n}`,
       adName: `Demo creative #${n} — BlueOrbit HQ ${pick(['Recruitment', 'Staffing', 'HR consulting'], n)}`,
       metrics: { spend: 12000 + n * 800, leads: 18 + n * 3, cpl: 640 - n * 20, impressions: 45000 + n * 5000 },
@@ -718,9 +718,6 @@ export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string
   await seedConversation({ kind: 'direct', a: teamLeadUsers[0]!.id, b: salesUsers[0]!.id }, 12);
   await seedConversation({ kind: 'direct', a: teamLeadUsers[1]!.id, b: salesUsers[3]!.id }, 6);
   await seedConversation({ kind: 'direct', a: salesUsers[1]!.id, b: salesUsers[2]!.id }, 5);
-  await seedConversation({ kind: 'direct', a: salesUsers[5]!.id, b: salesUsers[8]!.id }, 10);
-  await seedConversation({ kind: 'direct', a: salesUsers[12]!.id, b: salesUsers[15]!.id }, 9);
-  await seedConversation({ kind: 'direct', a: teamLeadUsers[2]!.id, b: teamLeadUsers[4]!.id }, 8);
 
   await seedConversation(
     {
