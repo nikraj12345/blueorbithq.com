@@ -691,13 +691,14 @@ export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string
       });
       conversationId = conv.id;
     } else {
+      const otherMemberIds = [...new Set(opts.memberIds)].filter((id) => id !== opts.creator);
       const conv = await prisma.chatConversation.create({
         data: {
           isGroup: true,
           name: opts.name,
           createdById: opts.creator,
           members: {
-            create: [{ userId: opts.creator, isAdmin: true }, ...opts.memberIds.map((userId) => ({ userId }))],
+            create: [{ userId: opts.creator, isAdmin: true }, ...otherMemberIds.map((userId) => ({ userId }))],
           },
         },
         select: { id: true },
@@ -706,7 +707,9 @@ export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string
     }
 
     const memberIds =
-      opts.kind === 'direct' ? [opts.a, opts.b] : [opts.creator, ...opts.memberIds];
+      opts.kind === 'direct'
+        ? [opts.a, opts.b]
+        : [opts.creator, ...[...new Set(opts.memberIds)].filter((id) => id !== opts.creator)];
     const messages: Prisma.ChatMessageCreateManyInput[] = [];
     for (let m = 0; m < messageCount; m++) {
       const senderId = pick(memberIds, m);
