@@ -1,0 +1,91 @@
+@import 'tailwindcss';
+
+/* Earthempire brand: deep navy + gold (from the company identity). */
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Palette from the reference design (kanakdwivedi343-spec/earthempire-crm). */
+  --color-brand-50: #edf0f7;
+  --color-brand-100: #e4e8f3;
+  --color-brand-200: #c3cce2;
+  --color-brand-300: #9aa7c7;
+  --color-brand-400: #6d7fb6;
+  --color-brand-500: #3e5597;
+  --color-brand-600: #2a3f7e;
+  --color-brand-700: #1a2c63;
+  --color-brand-800: #0f1b3d;
+  --color-brand-900: #0a1128;
+  --color-brand-950: #070d1f;
+
+  --color-gold-50: #fdf8ec;
+  --color-gold-100: #fbf3dd;
+  --color-gold-200: #f3dfa9;
+  --color-gold-300: #ebcb7a;
+  --color-gold-400: #e6be62;
+  --color-gold-500: #e0b04a;
+  --color-gold-600: #c89732;
+  --color-gold-700: #a8761b;
+
+  --color-slate-50: #f5f6fa;
+  --color-slate-100: #edf0f7;
+  --color-slate-200: #e7eaf3;
+
+  --text-sm: 0.8125rem;
+
+  --shadow-card: 0 1px 2px rgb(10 17 40 / 0.04);
+  --shadow-pop: 0 8px 24px rgb(10 17 40 / 0.08);
+
+  --animate-fade-in: fade-in 150ms ease-out;
+  --animate-grow-x: grow-x 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  @keyframes grow-x {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  --animate-zoom-in: zoom-in 150ms ease-out;
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes zoom-in {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -48%) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    @apply bg-slate-50 text-[13px] leading-[1.45] text-slate-900;
+  }
+  :focus-visible {
+    @apply outline-gold-500 outline-2 outline-offset-2;
+  }
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(148 163 184 / 0.5) transparent;
+}
