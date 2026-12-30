@@ -101,6 +101,7 @@ export class AiInsightsService implements OnApplicationBootstrap, OnModuleDestro
 
   onApplicationBootstrap(): void {
     if (!this.isConfigured) return;
+    if (this.config.get('AI_INSIGHTS_INTERVAL_HOURS', { infer: true }) < 1) return;
     this.scheduler.addInterval(
       JOB,
       setInterval(() => void this.run(), TICK_MS),

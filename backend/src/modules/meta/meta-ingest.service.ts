@@ -54,20 +54,24 @@ export class MetaIngestService implements OnApplicationBootstrap, OnModuleDestro
     if (!this.config.get('META_RECONCILIATION_ENABLED', { infer: true }) || !this.graph.isConfigured) return;
 
     const minutes = this.config.get('META_SYNC_INTERVAL_MINUTES', { infer: true });
-    const timer = setInterval(() => {
-      void this.reconcile().then((r) =>
-        this.logger.log(
-          `Meta auto-sync tick: ${r.checked} lead(s) checked, ${r.recovered} imported (every ${minutes} min)`,
-        ),
-      );
-    }, minutes * 60_000);
-    this.scheduler.addInterval('meta-auto-sync', timer);
+    if (minutes >= 1) {
+      const timer = setInterval(() => {
+        void this.reconcile().then((r) =>
+          this.logger.log(
+            `Meta auto-sync tick: ${r.checked} lead(s) checked, ${r.recovered} imported (every ${minutes} min)`,
+          ),
+        );
+      }, minutes * 60_000);
+      this.scheduler.addInterval('meta-auto-sync', timer);
+    }
 
     const backfillDays = this.config.get('META_STARTUP_BACKFILL_DAYS', { infer: true });
     // Not awaited: the API serves requests while the startup sync runs.
     void this.reconcile(backfillDays > 0 ? backfillDays * 86_400 : undefined).then((r) =>
       this.logger.log(
-        `Meta auto-sync on (every ${minutes} min). Startup sync: ${r.checked} lead(s) checked, ${r.recovered} imported`,
+        minutes >= 1
+          ? `Meta auto-sync on (every ${minutes} min). Startup sync: ${r.checked} lead(s) checked, ${r.recovered} imported`
+          : `Meta periodic sync off. Startup sync: ${r.checked} lead(s) checked, ${r.recovered} imported`,
       ),
     );
   }

@@ -30,14 +30,16 @@ export const envSchema = z.object({
   META_PAGE_IDS: z.string().default('').transform(csv),
   META_RECONCILIATION_ENABLED: z.string().default('true').transform(bool),
   /** How often leads are pulled from Meta's forms (auto-sync). Webhooks are instant; this is the safety net. */
-  META_SYNC_INTERVAL_MINUTES: z.coerce.number().int().min(1).max(60).default(1),
+  /** 0 = no periodic Meta form sync (webhooks / manual only). */
+  META_SYNC_INTERVAL_MINUTES: z.coerce.number().int().min(0).max(60).default(1),
   /** On API start, import everything from the last N days (Meta keeps leads 90 days). 0 disables. */
   META_STARTUP_BACKFILL_DAYS: z.coerce.number().int().min(0).max(90).default(90),
   /** Gemini API key for ad advice. Leave empty to switch the AI Insights page off. */
   GEMINI_API_KEY: z.string().default(''),
   AI_INSIGHTS_MODEL: z.string().default('gemini-3.5-flash-lite'),
   /** Each running ad is analysed at most once per this many hours. */
-  AI_INSIGHTS_INTERVAL_HOURS: z.coerce.number().int().min(1).max(24).default(2),
+  /** 0 = do not schedule automatic Gemini ad analyses. */
+  AI_INSIGHTS_INTERVAL_HOURS: z.coerce.number().int().min(0).max(24).default(2),
 
   /** Ad account to report on. Empty = the account of the newest lead's ad. */
   META_AD_ACCOUNT_ID: z.string().default(''),
