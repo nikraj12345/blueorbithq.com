@@ -2,11 +2,15 @@
 
 Use this when **Pre-Deploy** cannot be edited and **Shell** is unavailable (typical on **free** tier).
 
-## Build Command (includes migrate + seed — once per deploy)
+## Build Command (seed only — avoids P1002 migrate lock in build)
+
+Migrations are already applied on Neon. Use **Environment** for `SEED_DEMO_DATA=true`; set `SEED_DEMO_RESET=true` **once** to reload 400 enquiries.
 
 ```bash
-npm ci --include=dev && npx prisma generate && npm run build && npx prisma migrate deploy && SEED_DEMO_DATA=true npx prisma db seed
+npm ci --include=dev && npx prisma generate && npm run build && npx prisma db seed
 ```
+
+When you add new Prisma migrations later: run `npx prisma migrate deploy` once from a machine with `DIRECT_DATABASE_URL`, or temporarily add migrate back to build after `SELECT pg_advisory_unlock_all();` in Neon.
 
 ## Start Command (runtime only — no Prisma)
 

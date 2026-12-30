@@ -10,8 +10,8 @@ services:
     region: singapore
     rootDir: backend
     # NODE_ENV=production skips devDependencies; Nest/Prisma need them to build and seed.
-    # Migrate + seed at end of build (once per deploy). Free/paid without Pre-Deploy or Shell.
-    buildCommand: npm ci --include=dev && npx prisma generate && npm run build && npx prisma migrate deploy && SEED_DEMO_DATA=true npx prisma db seed
+    # Seed only in build (migrations already on Neon). Set SEED_DEMO_RESET=true once to refresh demo rows.
+    buildCommand: npm ci --include=dev && npx prisma generate && npm run build && npx prisma db seed
     startCommand: node dist/main.js
     healthCheckPath: /api/v1/health
     envVars:
