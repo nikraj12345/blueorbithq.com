@@ -6,8 +6,8 @@ import { Providers } from './providers';
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: { default: 'Earthempire CRM', template: '%s · Earthempire CRM' },
-  description: 'Real estate CRM for Earthempire Realcon Pvt. Ltd.',
+  title: { default: 'Blue Orbit CRM', template: '%s · Blue Orbit CRM' },
+  description: 'Real estate CRM for Blue Orbit HQ Pvt. Ltd.',
   robots: { index: false, follow: false },
 };
 

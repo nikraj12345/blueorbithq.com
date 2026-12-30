@@ -121,7 +121,7 @@ function LeadView({ lead }: { lead: LeadDetail }) {
     !!lead.metaFormName ||
     (!!lead.metaAnswers && Object.keys(lead.metaAnswers).length > 0);
 
-  const greeting = `Hi ${lead.name.split(' ')[0]}, this is ${user.name.split(' ')[0]} from Earthempire Realcon regarding your property enquiry.`;
+  const greeting = `Hi ${lead.name.split(' ')[0]}, this is ${user.name.split(' ')[0]} from Blue Orbit regarding your property enquiry.`;
   const enquiredAt = lead.consentAt ?? lead.createdAt;
 
   const filteredActivities = lead.activities.filter((a) => {

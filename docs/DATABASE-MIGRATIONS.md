@@ -51,7 +51,7 @@ All commands run from `backend/`.
 | `npm run db:studio` | Browse data in Prisma Studio | Local only |
 
 `db:check` diffs the migration history against `schema.prisma` using the shadow database
-`earthempire_crm_shadow`. Docker compose creates it, and `SHADOW_DATABASE_URL` points to it.
+`blueorbit_crm_shadow`. Docker compose creates it, and `SHADOW_DATABASE_URL` points to it.
 
 ## Rules
 

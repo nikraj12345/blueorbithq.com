@@ -174,7 +174,7 @@ function useTopbarMeta(openCount?: number) {
     };
   }
   return {
-    title: 'Earthempire Realcon',
+    title: 'Blue Orbit',
     sub: `${today} · ${ROLE_LABEL[user.role]}`,
   };
 }

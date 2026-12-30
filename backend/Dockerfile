@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
-# Build:    docker build -t earthempire-api .
-# Migrate:  docker build --target migrator -t earthempire-api-migrator .   (runs `prisma migrate deploy`)
+# Build:    docker build -t blueorbit-api .
+# Migrate:  docker build --target migrator -t blueorbit-api-migrator .   (runs `prisma migrate deploy`)
 
 FROM node:22-alpine AS base
 RUN apk add --no-cache openssl

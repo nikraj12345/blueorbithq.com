@@ -1,7 +1,7 @@
 {
-  "name": "earthempire-crm-frontend",
+  "name": "blueorbit-crm-frontend",
   "version": "0.1.0",
-  "description": "Earthempire Realcon CRM: web app (Next.js)",
+  "description": "Blue Orbit CRM: web app (Next.js)",
   "private": true,
   "license": "UNLICENSED",
   "engines": {

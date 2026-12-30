@@ -87,7 +87,7 @@ function LoginForm() {
             id="email"
             type="email"
             autoComplete="username"
-            placeholder="you@earthempire.in"
+            placeholder="you@blueorbithq.com"
             className="h-11 pl-9"
             aria-invalid={!!errors.email}
             {...register('email')}
@@ -156,7 +156,7 @@ function BrandPanel() {
         </ul>
       </div>
       <p className="text-brand-400 relative text-xs">
-        © {new Date().getFullYear()} Earthempire Realcon Pvt. Ltd.
+        © {new Date().getFullYear()} Blue Orbit HQ Pvt. Ltd.
       </p>
     </div>
   );

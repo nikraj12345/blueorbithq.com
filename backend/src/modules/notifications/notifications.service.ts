@@ -12,7 +12,7 @@ const SOURCE: Partial<Record<LeadSource, string>> = {
 };
 
 /** Addresses created by `db:seed:team` do not exist: mailing them would bounce. */
-const isSample = (email: string) => email.endsWith('@sample.earthempire.in');
+const isSample = (email: string) => email.endsWith('@sample.blueorbithq.com');
 const unique = (values: (string | null | undefined)[]) => [
   ...new Set(values.filter((v): v is string => !!v)),
 ];

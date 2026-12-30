@@ -1,10 +1,10 @@
 @import 'tailwindcss';
 
-/* Earthempire brand: deep navy + gold (from the company identity). */
+/* Blue Orbit brand: deep navy + gold (from the company identity). */
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  /* Palette from the reference design (kanakdwivedi343-spec/earthempire-crm). */
+  /* Palette from the reference design (kanakdwivedi343-spec/blueorbit-crm). */
   --color-brand-50: #edf0f7;
   --color-brand-100: #e4e8f3;
   --color-brand-200: #c3cce2;

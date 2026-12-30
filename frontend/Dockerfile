@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-# Build:  docker build --build-arg API_URL=http://api.internal:4000 -t earthempire-web .
+# Build:  docker build --build-arg API_URL=http://api.internal:4000 -t blueorbit-web .
 # API_URL is baked into the /api/v1 rewrite at build time, so build once per environment.
 
 FROM node:22-alpine AS base

@@ -1,6 +1,6 @@
 /**
  * Rich demo dataset for local/staging previews. Enable with SEED_DEMO_DATA=true.
- * Tagged data: demo users (@earthempire.in team), leads (+9199000xxxx / demo-seed-* meta ids),
+ * Tagged data: demo users (@blueorbithq.com team), leads (+9199000xxxx / demo-seed-* meta ids),
  * properties (owner phone +919910xxxxx), customers (+919920xxxxx).
  */
 import {
@@ -125,33 +125,33 @@ function directKey(a: string, b: string) {
 }
 
 function demoTeamSpec() {
-  const admin = { email: 'admin@earthempire.in', name: 'Rahul Sharma', role: Role.ADMIN };
-  const accounts = { email: 'accounts@earthempire.in', name: 'Meera Joshi', role: Role.ACCOUNTS };
+  const admin = { email: 'admin@blueorbithq.com', name: 'Rahul Sharma', role: Role.ADMIN };
+  const accounts = { email: 'accounts@blueorbithq.com', name: 'Meera Joshi', role: Role.ACCOUNTS };
   const teamLeads = [
-    { email: 'priya.tl@earthempire.in', name: 'Priya Verma' },
-    { email: 'vikram.tl@earthempire.in', name: 'Vikram Singh' },
-    { email: 'anita.tl@earthempire.in', name: 'Anita Kapoor' },
+    { email: 'priya.tl@blueorbithq.com', name: 'Priya Verma' },
+    { email: 'vikram.tl@blueorbithq.com', name: 'Vikram Singh' },
+    { email: 'anita.tl@blueorbithq.com', name: 'Anita Kapoor' },
   ];
   const sales: { email: string; name: string; tlIndex: number }[] = [
-    { email: 'aman@earthempire.in', name: 'Aman Gupta', tlIndex: 0 },
-    { email: 'neha@earthempire.in', name: 'Neha Rao', tlIndex: 0 },
-    { email: 'karan@earthempire.in', name: 'Karan Mehta', tlIndex: 1 },
-    { email: 'sneha@earthempire.in', name: 'Sneha Iyer', tlIndex: 1 },
-    { email: 'rohit@earthempire.in', name: 'Rohit Das', tlIndex: 0 },
-    { email: 'kiran@earthempire.in', name: 'Kiran Nair', tlIndex: 0 },
-    { email: 'dev@earthempire.in', name: 'Dev Khanna', tlIndex: 0 },
-    { email: 'nisha@earthempire.in', name: 'Nisha Bansal', tlIndex: 0 },
-    { email: 'tarun@earthempire.in', name: 'Tarun Arora', tlIndex: 1 },
-    { email: 'pallavi@earthempire.in', name: 'Pallavi Shah', tlIndex: 1 },
-    { email: 'ashish@earthempire.in', name: 'Ashish Tiwari', tlIndex: 1 },
-    { email: 'simran@earthempire.in', name: 'Simran Gill', tlIndex: 1 },
-    { email: 'harsh@earthempire.in', name: 'Harsh Pandey', tlIndex: 1 },
-    { email: 'riya.sales@earthempire.in', name: 'Riya Malhotra', tlIndex: 2 },
-    { email: 'mohit@earthempire.in', name: 'Mohit Jain', tlIndex: 2 },
-    { email: 'sonal@earthempire.in', name: 'Sonal Chopra', tlIndex: 2 },
-    { email: 'vivek@earthempire.in', name: 'Vivek Anand', tlIndex: 2 },
-    { email: 'deepak@earthempire.in', name: 'Deepak Rawat', tlIndex: 2 },
-    { email: 'anjali@earthempire.in', name: 'Anjali Sinha', tlIndex: 2 },
+    { email: 'aman@blueorbithq.com', name: 'Aman Gupta', tlIndex: 0 },
+    { email: 'neha@blueorbithq.com', name: 'Neha Rao', tlIndex: 0 },
+    { email: 'karan@blueorbithq.com', name: 'Karan Mehta', tlIndex: 1 },
+    { email: 'sneha@blueorbithq.com', name: 'Sneha Iyer', tlIndex: 1 },
+    { email: 'rohit@blueorbithq.com', name: 'Rohit Das', tlIndex: 0 },
+    { email: 'kiran@blueorbithq.com', name: 'Kiran Nair', tlIndex: 0 },
+    { email: 'dev@blueorbithq.com', name: 'Dev Khanna', tlIndex: 0 },
+    { email: 'nisha@blueorbithq.com', name: 'Nisha Bansal', tlIndex: 0 },
+    { email: 'tarun@blueorbithq.com', name: 'Tarun Arora', tlIndex: 1 },
+    { email: 'pallavi@blueorbithq.com', name: 'Pallavi Shah', tlIndex: 1 },
+    { email: 'ashish@blueorbithq.com', name: 'Ashish Tiwari', tlIndex: 1 },
+    { email: 'simran@blueorbithq.com', name: 'Simran Gill', tlIndex: 1 },
+    { email: 'harsh@blueorbithq.com', name: 'Harsh Pandey', tlIndex: 1 },
+    { email: 'riya.sales@blueorbithq.com', name: 'Riya Malhotra', tlIndex: 2 },
+    { email: 'mohit@blueorbithq.com', name: 'Mohit Jain', tlIndex: 2 },
+    { email: 'sonal@blueorbithq.com', name: 'Sonal Chopra', tlIndex: 2 },
+    { email: 'vivek@blueorbithq.com', name: 'Vivek Anand', tlIndex: 2 },
+    { email: 'deepak@blueorbithq.com', name: 'Deepak Rawat', tlIndex: 2 },
+    { email: 'anjali@blueorbithq.com', name: 'Anjali Sinha', tlIndex: 2 },
   ];
   return { admin, accounts, teamLeads, sales };
 }
@@ -162,7 +162,7 @@ const isReset = () =>
 async function wipeDemoData(prisma: PrismaClient, superAdminEmail: string) {
   const demoUsers = await prisma.user.findMany({
     where: {
-      email: { endsWith: '@earthempire.in' },
+      email: { endsWith: '@blueorbithq.com' },
       NOT: { email: superAdminEmail.toLowerCase() },
     },
     select: { id: true },
@@ -346,7 +346,7 @@ export async function seedDemoData(prisma: PrismaClient, superAdminEmail: string
       facing: pick(['East', 'North', 'North-East', 'West'], i),
       furnishing: pick([Furnishing.UNFURNISHED, Furnishing.SEMI_FURNISHED, Furnishing.FULLY_FURNISHED], i),
       parking: rand(i, 3),
-      projectName: pick(['Earth Empire Greens', 'YEIDA Heights', 'Noida Skyline', 'Expressway Enclave'], i),
+      projectName: pick(['Blue Orbit Greens', 'YEIDA Heights', 'Noida Skyline', 'Expressway Enclave'], i),
       address: `Plot ${100 + i}, ${locality}`,
       locality,
       city,

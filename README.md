@@ -1,14 +1,14 @@
-# Earthempire CRM
+# Blue Orbit CRM
 
-Real estate CRM for **earthempire realcon pvt. ltd.** All leads come from **Meta Lead Ads**
+Real estate CRM for **Blue Orbit HQ Pvt. Ltd.** All leads come from **Meta Lead Ads**
 (Facebook and Instagram Instant Forms), plus manual entries for walk-ins, calls and referrals.
 
 This repository contains **Phase 1**: dashboard, leads (with the Meta integration),
 properties and customers, plus the team hierarchy, authentication and audit log that every
-later phase builds on. The PRD and architecture documents are in `../earthempire-crm-docs/`.
+later phase builds on. The PRD and architecture documents are in `../blueorbit-crm-docs/`.
 
 ```
-earthempire-crm/
+blueorbit-crm/
 ├── backend/            NestJS 11 API · Prisma 6 · PostgreSQL 16      → http://localhost:4000
 ├── frontend/           Next.js 16 (App Router) · React 19 · Tailwind 4 → http://localhost:3100
 ├── docs/               DATABASE-MIGRATIONS.md
@@ -54,11 +54,11 @@ Seeds **25 accounts** (super admin + 24 demo users), **100 leads** (all pipeline
 
 | Role | Email | Password |
 | --- | --- | --- |
-| Super Admin | superadmin@earthempire.in | `ChangeMe@12345` (from `.env`) |
-| Admin | admin@earthempire.in | `Password@123` |
-| Team Lead | priya.tl@, vikram.tl@, anita.tl@earthempire.in | `Password@123` |
+| Super Admin | superadmin@blueorbithq.com | `ChangeMe@12345` (from `.env`) |
+| Admin | admin@blueorbithq.com | `Password@123` |
+| Team Lead | priya.tl@, vikram.tl@, anita.tl@blueorbithq.com | `Password@123` |
 | Sales | aman@, neha@, rohit@, … (19 reps under the three leads) | `Password@123` |
-| Accounts | accounts@earthempire.in | `Password@123` |
+| Accounts | accounts@blueorbithq.com | `Password@123` |
 
 Re-seed demo rows: `npm run db:seed:demo:reset` (or `SEED_DEMO_RESET=true`).
 

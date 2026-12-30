@@ -1,7 +1,7 @@
 {
-  "name": "earthempire-crm-backend",
+  "name": "blueorbit-crm-backend",
   "version": "0.1.0",
-  "description": "Earthempire Realcon CRM – REST API (NestJS + Prisma + PostgreSQL)",
+  "description": "Blue Orbit CRM – REST API (NestJS + Prisma + PostgreSQL)",
   "private": true,
   "license": "UNLICENSED",
   "engines": {

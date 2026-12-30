@@ -12,8 +12,8 @@ import { AuthService } from './auth.service';
       inject: [ConfigService],
       useFactory: (config: ConfigService<Env, true>) => ({
         secret: config.get('JWT_ACCESS_SECRET', { infer: true }),
-        signOptions: { issuer: 'earthempire-crm', audience: 'earthempire-crm' },
-        verifyOptions: { issuer: 'earthempire-crm', audience: 'earthempire-crm' },
+        signOptions: { issuer: 'blueorbit-crm', audience: 'blueorbit-crm' },
+        verifyOptions: { issuer: 'blueorbit-crm', audience: 'blueorbit-crm' },
       }),
     }),
   ],

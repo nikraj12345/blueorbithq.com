@@ -13,7 +13,7 @@ const demoEnabled = () =>
   ['true', '1', 'yes'].includes((process.env.SEED_DEMO_DATA ?? '').trim().toLowerCase());
 
 async function ensureSuperAdmin() {
-  const email = (process.env.SEED_SUPERADMIN_EMAIL ?? 'superadmin@earthempire.in').toLowerCase();
+  const email = (process.env.SEED_SUPERADMIN_EMAIL ?? 'superadmin@blueorbithq.com').toLowerCase();
   const password = process.env.SEED_SUPERADMIN_PASSWORD ?? 'ChangeMe@12345';
   const name = process.env.SEED_SUPERADMIN_NAME ?? 'Manoj';
 

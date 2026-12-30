@@ -36,7 +36,7 @@ export function Logo({ className, light = true }: { className?: string; light?: 
         <div
           className={cn('text-[15px] font-bold tracking-[-0.01em]', light ? 'text-white' : 'text-brand-900')}
         >
-          earthempire <span className="text-gold-500">realcon</span>
+          blueorbit <span className="text-gold-500">hq</span>
         </div>
         <div
           className={cn(
